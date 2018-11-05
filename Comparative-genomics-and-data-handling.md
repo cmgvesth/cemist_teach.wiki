@@ -12,6 +12,9 @@ Slides will be provided at the end of the workshop day
 
 # Databases
 
+# R data handling
+
+# R figures using `ggplot`
 # After the completion of this workshop you should be able to: 
 List at least three different databases of genomic data and the relevant context in which to use each
 Download data from at least three different databases

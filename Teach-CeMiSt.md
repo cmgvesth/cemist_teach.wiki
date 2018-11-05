@@ -19,7 +19,7 @@ genome sequences
 ### Deliverables
 Figures and tables from practical exercises
 
-## Day 2: Metagenomics, transcriptomics, Linux and statistics
+## Day 2: [Metagenomics, transcriptomics, Linux and statistics](https://github.com/cmgvesth/cemist_teach/wiki/Metagenomics,-transcriptomics,-Linux-and-statistics)
 Responsible: Michael Lentz Strube
 ### Learning objectives
 * Clean and assemble paired-end sequencing reads
@@ -30,7 +30,7 @@ Responsible: Michael Lentz Strube
 ### Deliverables
 Figures showing rarefaction curves, community composition, and measures of alpha- and beta- diversity
 
-## Day 3: Amplicon sequence analysis
+## Day 3: [Amplicon sequence analysis](https://github.com/cmgvesth/cemist_teach/wiki/Amplicon-sequence-analysis)
 Responsible: Mikkel Bentzon-Tilia
 
 ### Learning objectives

@@ -6,7 +6,9 @@ The course is a three-day workshop, with preseeding homework and hands-on exerci
 # Course program 
 ## Day 1: Comparative genomics and data handling
 Responsible: Tammi Vesth
-*List at least three different databases of genomic data and the relevant context in which to use each
+
+### Learning objectives
+* List at least three different databases of genomic data and the relevant context in which to use each
 * Download data from at least three different databases
 * Load data into R from files
 * List at least two different figure types that can be used to illustrate basic statistical
@@ -19,6 +21,7 @@ Figures and tables from practical exercises
 
 ## Day 2: Metagenomics, transcriptomics, Linux and statistics
 Responsible: Michael Lentz Strube
+### Learning objectives
 * Clean and assemble paired-end sequencing reads
 * Create an OTU table
 * Assign taxonomy to OTUs
@@ -30,7 +33,8 @@ Figures showing rarefaction curves, community composition, and measures of alpha
 ## Day 3: Amplicon sequence analysis
 Responsible: Mikkel Bentzon-Tilia
 
-* Being capable of running commands in the linux terminal.
+### Learning objectives
+* Being capable of running commands in the linux terminal
 * Preprocessing sequence data
 * Assembling a metagenome
 * Make functional annotation and phylogeny of metagenomes

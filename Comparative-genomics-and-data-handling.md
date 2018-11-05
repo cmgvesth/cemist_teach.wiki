@@ -1,5 +1,6 @@
 # Homework
-* Before this workshop, please complete the online course: Datacamp – introduction to R [www.datacamp.com/courses/free-introduction-to-r](https://www.datacamp.com/courses/free-introduction-to-r)
+Before this workshop, please complete the following tasks
+* The online course: Datacamp – introduction to R [www.datacamp.com/courses/free-introduction-to-r](https://www.datacamp.com/courses/free-introduction-to-r)
 * Install R [www.r-project.org](https://www.r-project.org/)
 * Install Rstudio [www.rstudio.com](https://www.rstudio.com/products/rstudio/download/)
 

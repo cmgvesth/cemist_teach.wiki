@@ -3,6 +3,7 @@
 * In this file, use the following commands to read in a SAM file from an NCBI BLASTn database search
 * Instead of `[PATH]`, write the actual path to where the file is. Remember that the path should be in quotations marks
 
+`
 nn <- read.table(file = '[PATH]', comment.char = '@')
 names(nn) <- c("QNAME", "FLAG", "RNAME", "POS", "MAPQ", "CIGAR", "RNEXT", "PNEXT", "TLEN", "SEQ", "QUAL", 
                "int_aling_score", "evalue", "int_edit_dist", "percent_id", "bitscore"	)
@@ -17,3 +18,4 @@ gg <- aggregate(x = list(nn$percent_id), by = list(nn$RNAME) , FUN=mean ) # aver
 library(ggplot2)
 
 ggplot(data = nn, aes(x = RNAME, y = percent_id)) + geom_boxplot()  + theme(axis.text.x = element_text(angle = 90, hjust = 1))
+`

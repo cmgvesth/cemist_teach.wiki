@@ -11,6 +11,9 @@ Slides will be provided at the end of the workshop day
 
 
 # Databases
+* National Center for Biotechnology Information ([NCBI](https://www.ncbi.nlm.nih.gov/))
+* Pathosystems Resource Integration Center ([PATRIC](https://www.patricbrc.org/))
+* Joint Genome Institute ([JGI](https://jgi.doe.gov/))
 
 # R data handling
 

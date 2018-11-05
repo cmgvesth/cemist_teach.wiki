@@ -9,15 +9,26 @@ Vesth TC et. al. Nat Genet. 2018 Oct 22. doi: 10.1038/s41588-018-0246-1. PMID: 3
 # Materials
 Slides will be provided at the end of the workshop day 
 
-
 # Databases
 * National Center for Biotechnology Information ([NCBI](https://www.ncbi.nlm.nih.gov/))
 * Pathosystems Resource Integration Center ([PATRIC](https://www.patricbrc.org/))
 * Joint Genome Institute ([JGI](https://jgi.doe.gov/))
 
+* Download data from NCBI
+* Run a BLAST comparison of a protein/gene file against the NR database
+* Download results 
+
 # R data handling
+* Load local function
+* Read protein file into R
+* Read BLAST hit file into R
+* Make summary tables
 
 # R figures using `ggplot`
+* Make a bar plot
+* Make a box and whiskers plot
+* Make a heat map 
+
 # After the completion of this workshop you should be able to: 
 List at least three different databases of genomic data and the relevant context in which to use each
 Download data from at least three different databases

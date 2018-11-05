@@ -1,7 +1,13 @@
-Before this workshop, please complete the 
+# Homework
+* Before this workshop, please complete the online course: Datacamp – introduction to R [https://www.datacamp.com/courses/free-introduction-to-r](www.datacamp.com/courses/free-introduction-to-r)
+* Install R [https://www.r-project.org/](www.r-project.org)
+* Install Rstudio [https://www.rstudio.com/products/rstudio/download/](www.rstudio.com)
 
-Datacamp – introduction to R [https://www.datacamp.com/courses/free-introduction-to-r](https://www.datacamp.com/courses/free-introduction-to-r)
+# Materials
 
+# Databases
+
+# After the completion of this workshop you should be able to: 
 List at least three different databases of genomic data and the relevant context in which to use each
 Download data from at least three different databases
 Load data into R from files

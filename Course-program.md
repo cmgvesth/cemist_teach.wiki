@@ -10,5 +10,23 @@ Topic: Comparative genomics and data handling
 * 16:00 - 17:00 - Exercise, figures
 
 # Day 2 - November 29, 2018
+Topic: Metagenomics, transcriptomics, Linux and statistics
+* 09:00 - 10:00 - XX
+* 10:00 - 11:00 - XX
+* 11:00 - 12:00 - XX
+* 12:00 - 13:00 - Lunch
+* 13:00 - 14:00 - XX
+* 14:00 - 15:00 - XX
+* 15:00 - 16:00 - XX
+* 16:00 - 17:00 - XX
 
 # Day 3 - November 30, 2018
+Topic: Amplicon sequence analysis
+* 09:00 - 10:00 - XX
+* 10:00 - 11:00 - XX
+* 11:00 - 12:00 - XX
+* 12:00 - 13:00 - Lunch
+* 13:00 - 14:00 - XX
+* 14:00 - 15:00 - XX
+* 15:00 - 16:00 - XX
+* 16:00 - 17:00 - XX

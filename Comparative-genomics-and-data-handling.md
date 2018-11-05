@@ -16,7 +16,7 @@ Slides will be provided at the end of the workshop day
 
 * Download data from NCBI
 * Run a BLAST comparison of a protein/gene file against the NR database
-* Download results 
+* Download results (SAM/Hit table(txt))
 
 # R data handling
 * Load local function

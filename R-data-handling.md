@@ -1,3 +1,13 @@
+Before we get started we need to get a few concepts sorted out. 
+[File path] A path is the location of a file or program on a computer. When a file is saved on the `Desktop` of your computer the path to that files is actually `/harddrive/username/Desktop/filename`. The path is completely unique to a specific file. That is how you can have many files on your computer called `ticket.pdf` but not in the same folder.   
+[Function] A function in R is a piece of code that performs a specific action on whatever argument it is given. Let us say we define a function (`sumFunction`), it takes to arguments (`number1`, `number2`), sums them up and returns back the sum. Every time we use this function it will perform the same action with whatever arguments we provide.  
+```
+sumFunction <- function(number1, number 2){
+   sum <- number1 + number2
+   return(sum)
+}  
+```
+
 * Open R studio
 * Create and save a new R script file
 * In this file, use the following commands to read in a SAM file from an NCBI BLASTn database search

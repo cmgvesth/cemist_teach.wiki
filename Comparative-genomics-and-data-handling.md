@@ -10,14 +10,23 @@ Vesth TC et. al. Nat Genet. 2018 Oct 22. doi: 10.1038/s41588-018-0246-1. PMID: 3
 Slides will be provided at the end of the workshop day 
 
 # Databases
-* National Center for Biotechnology Information ([NCBI](https://www.ncbi.nlm.nih.gov/))
+
+## Genomes
 * Pathosystems Resource Integration Center ([PATRIC](https://www.patricbrc.org/))
 * Joint Genome Institute ([JGI](https://jgi.doe.gov/))
+
+## Genes, proteins and genomes
+* National Center for Biotechnology Information ([NCBI](https://www.ncbi.nlm.nih.gov/))
 * UniprotKB ([UniProt](https://www.uniprot.org))
     * UniProtKB/TrEMBL (unreviewed) contains protein sequences associated with computationally generated annotation and large-scale functional characterization. 
     * UniProtKB/Swiss-Prot (reviewed) is a high quality manually annotated and non-redundant protein sequence database, which brings together experimental results, computed features and scientific conclusions.
+
+## Functions
 * InterPro - Protein sequence analysis & classification ([Interpro](https://www.ebi.ac.uk/interpro/))
 * antismash, fungal and bacterial versions ([antismash 3.0](https://antismash.secondarymetabolites.org))
+
+# tools
+* National Center for Biotechnology Information ([NCBI](https://www.ncbi.nlm.nih.gov/))
 * MAFFT Multiple alignment program for amino acid or nucleotide sequences ([MAFFT version 7](https://mafft.cbrc.jp/alignment/server/)) 
 
 # R data handling

@@ -10,7 +10,6 @@ Vesth TC et. al. Nat Genet. 2018 Oct 22. doi: 10.1038/s41588-018-0246-1. PMID: 3
 Slides will be provided at the end of the workshop day 
 
 # Databases
-
 ## Genomes
 * Pathosystems Resource Integration Center ([PATRIC](https://www.patricbrc.org/))
 * Joint Genome Institute ([JGI](https://jgi.doe.gov/))
@@ -25,7 +24,7 @@ Slides will be provided at the end of the workshop day
 * InterPro - Protein sequence analysis & classification ([Interpro](https://www.ebi.ac.uk/interpro/))
 * antismash, fungal and bacterial versions ([antismash 3.0](https://antismash.secondarymetabolites.org))
 
-# tools
+## Tools
 * National Center for Biotechnology Information ([NCBI](https://www.ncbi.nlm.nih.gov/))
 * MAFFT Multiple alignment program for amino acid or nucleotide sequences ([MAFFT version 7](https://mafft.cbrc.jp/alignment/server/)) 
 

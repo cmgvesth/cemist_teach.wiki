@@ -17,13 +17,13 @@ Functions can be made at if required but R comes with a very large set of build 
 
 Data is a widely used word and can cover almost any sort of information. Your name can be a piece of data. The number of letters in your name can also be data. The type of data is something we deal with routinely in our everyday lives. We evaluate numbers according to another set of rules than letters. We put them together differently, letters form words whereas numbers become other numbers when put together. We interpret them differently, words have cultural and language meaning while numbers are unambiguous. And we can do different things with them, we can multiply numbers but not words.
 
-All programming languages deal with data types. These are of huge importance as they determine which operations you can perform on the data. You can not divide two words and get a number, `monkey/dog = ?` but you can calculate the ratio of length of two words length(monkey)/length(dog) = 6/3 = 2. There are several basic R data types that are of frequent occurrence in routine R calculations. Though seemingly innocent, they can still deliver surprises.
+All programming languages deal with data types. These are of huge importance as they determine which operations you can perform on the data. You can not divide two words and get a number, `monkey/dog = ?` but you can calculate the ratio of length of two words `length(monkey)/length(dog) = 6/3 = 2`. There are several basic R data types that are of frequent occurrence in routine R calculations. Though seemingly innocent, they can still deliver surprises.
 
 * Integer values (from the Latin integer meaning “whole”) are numbers that can be written without a fractional component. For example, 21, 4, 0, and −2048 are integers, while 9.75 and -5.5 are not.
 * Decimal numbers, refers to any number written in decimal notation, although it is more commonly used to refer to numbers that have a fractional part separated from the integer part with a decimal separator (e.g. 11.25). Decimal values are called numerics in R.
 * Logical variables can only take on two values, TRUE or FALSE. A logical value is often created via a comparison between variables.
 * Character objects are used to represent string values in R. A string can be created using single quotes or double quotes, ‘this is a string’ and “this is a string”.
-* Factors are variables which take on a limited number of different values; categorical variables. Categorical variables enter into statistical models differently than continuous variables, storing data as factors insure that the modeling functions will treat such data correctly.
+* Factors are variables which take on a limited number of different values; categorical variables. Categorical variables enter into statistical models differently than continuous variables, storing data as factors ensure that the modeling functions will treat such data correctly.
 
 Pay attention to types of data when doing an analysis. R will try to guess the data types when importing data from a file and if the guess is not as you expected, it might interfere with the functions used in later stages.
 
@@ -76,7 +76,7 @@ Use `"` to create a vector of strings
 vector_of_characters <- c("these are", "some strings")
 ```
 
-We retrieve values in a vector by declaring an index inside a single square bracket `[]` operator. For example, the following shows how to retrieve a vector member. Since the vector index is 1-based, we use the index position 3 for retrieving the third member. Unlike other programming languages, the square bracket operator returns more than just individual members. In fact, the result of the square bracket operator is another vector, and s[3] is a vector 'slice' containing a single member `cc`.
+We retrieve values in a vector by declaring an index inside a single square bracket `[]` operator. For example, the following shows how to retrieve a vector member. Since the vector index is 1-based, we use the index position 3 for retrieving the third member. Unlike other programming languages, the square bracket operator returns more than just individual members. In fact, the result of the square bracket operator is another vector, and `s[3]` is a vector 'slice' containing a single member, the third one, `cc`.
 
 ```
 s <- c("aa", "bb", "cc", "dd", "ee")
@@ -110,7 +110,7 @@ $ : num [1:2] 2.3 5.9
 Lists are sometimes called recursive vectors because a list can contain other lists. This makes them fundamentally different from atomic vectors. Lists are used to build up many of the more complicated data structures in R. For example, both data frames (described in data frames) and linear models objects (as produced by the `lm()` function) are lists.
 
 #### Multi-dimensional array and matrices
-Arrays are similar to matrices but can have more than two dimensions. A matrix is simply an array with 2 dimensions. All columns in a matrix must have the same mode (numeric, character, etc.) and the same length. To generate a 5 x 4 numeric matrix use the `matrix()` function. The function takes a vector of values, a value for a number of rows and columns and a number of optional arguments, such as `dimnames` which sets the row and column names.
+Arrays are similar to matrices but can have more than two dimensions. A matrix is simply an array with 2 dimensions. All columns in a matrix must have the same mode (numeric, character, etc.) and the same length. To generate a `5 x 4` numeric matrix use the `matrix()` function. The function takes a vector of values, a value for a number of rows and columns and a number of optional arguments, such as `dimnames` which sets the row and column names.
 
 ```
 y <- matrix(1:20, nrow=5,ncol=4)
@@ -131,6 +131,7 @@ matrix(cells, nrow=2, ncol=2, dimnames=list(rnames, cnames), byrow=FALSE)
    C1 C2
 R1  1 24
 R2 26 68
+
 matrix(cells, nrow=2, ncol=2, dimnames=list(rnames, cnames), byrow=TRUE)
    C1 C2
 R1  1 26
@@ -147,7 +148,7 @@ f <- c(TRUE,TRUE,TRUE,FALSE)
 mydata <- data.frame(d,e,f) 
 ```
 
-We reference a data frame column with the double square bracket `[[]]` operator. For example, to retrieve the ninth column vector of the built-in dataset `mtcars`, we write `mtcars[[9]]`. We can retrieve the same column vector by its name or with the `$` operator. Yet another way to retrieve the same column vector is to use the single square bracket "[]" operator. We prepend the column name with a comma character, which signals a wildcard match for the row position.
+We reference a data frame column with the double square bracket `[[]]` operator. For example, to retrieve the ninth column vector of the built-in dataset `mtcars`, we write `mtcars[[9]]`. We can retrieve the same column vector by its name or with the `$` operator. Yet another way to retrieve the same column vector is to use the single square bracket `[]` operator. We prepend the column name with a comma character, which signals a wildcard match for the row position.
 
 ```
 mydata[[2]]
@@ -222,7 +223,7 @@ my.matrix <- matrix(0, nrow=2, ncol=2)
 Now it works. Try using a row of `my.df` as input argument into a function that requires a vector, for example, stem-and-leaf-plot:
 ```
 stem(my.df[1,])
-Error in stem(my.df[1, ]) : 'x' must be numeric</pre>
+Error in stem(my.df[1, ]) : 'x' must be numeric
 ```
 Fails because `my.df[1,]` is a list, not a vector. Convert to a matrix before taking the row:
 
@@ -236,6 +237,7 @@ stem(as.matrix(my.df)[1,])
   2 |
   2 |
   3 | 0
+```
 
 # Exercises
 
@@ -244,7 +246,7 @@ stem(as.matrix(my.df)[1,])
 * In this file, use the following commands to read in a SAM file from an NCBI BLASTn database search
 * Instead of `[PATH]`, write the actual path to where the file is. Remember that the path should be in quotations marks
  
-The function used to read in thjis file is `read.table`. It takes an argument `file` which is the name and path for a specific file in the computer. It also takes an argument called `comment.char` short for 'comment character' which is a symbol or pattern in the file used to denote lines that are comments and not data. Open the SAM file as text in R to see that `@` is used as a comment character in SAM files.
+The function used to read in this file is `read.table`. It takes an argument `file` which is the name and path for a specific file in the computer. It also takes an argument called `comment.char` short for 'comment character' which is a symbol or pattern in the file used to denote lines that are comments and not data. Open the SAM file as text in R to see that `@` is used as a comment character in SAM files.
 ```
 nn <- read.table(file = '[PATH]', comment.char = '@')
 ```

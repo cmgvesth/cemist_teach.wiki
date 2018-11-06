@@ -20,8 +20,10 @@ On UniProt you can search for genes by name, organisms or identifiers. From a li
 * In the new window you will see so-called multiple alignments of the sequences. What does the `*` character indicate in this alignment representation? 
 * How many `Similar positions` are found in the alignment? 
 * What is the differences between `Similar positions` and `Identical positions`
+* In the section called `Tree` there is a figure, what does this represent? 
 * On the far left is a column with `Annotation` and `Amino acid properties`, what do these tickboxes do?
 * Note the window here where you can paste in a sequence not found in the UniProt hit list. That could be a sequence of a gene/protein that you have from your own work. 
+* Keep the window with the alingment result open for future reference. 
  
 # MAFFT
 The MAFFT server lets you work more on the alignments described above than you can on the UniProt server
@@ -32,4 +34,7 @@ The MAFFT server lets you work more on the alignments described above than you c
 * Click the `View` button and then the `open MSAViewer in a new window`. This will give a colorful and detailed view of the alignment from before. Note that this graphical overview can only be downloaded one "frame" at a time. 
 * Back at the result page, click the `Phylogenetic tree` button, which takes you to a page where you can select how to make the tree. Trees are a good method for visualizing relative distances/relationships between sequences. 
     * Note here that Neighbor-Joining trees (NJ) require conserved sites across all sequences to make a tree. If one of the sequences is of very different length (by mistake usually) there will be no such sites and a tree cannot be made. MAke sure to inspect the alignment before making a tree. 
+* Create the tree using the `GO` button and when it is done, click the `View tree in Phylo.io`
+* Inspect the tree and compare it to the tree from UniProt, is there more information in this tree?
+* On the tree result page, note the section on `Result (for external tree viewers)`. Here you can download the tree as a plain text format and view offline in R or my favorite graphical tool Figtree.  
 

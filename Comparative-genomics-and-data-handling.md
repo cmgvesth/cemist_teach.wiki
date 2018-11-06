@@ -13,8 +13,9 @@ Slides will be provided at the end of the workshop day
 * National Center for Biotechnology Information ([NCBI](https://www.ncbi.nlm.nih.gov/))
 * Pathosystems Resource Integration Center ([PATRIC](https://www.patricbrc.org/))
 * Joint Genome Institute ([JGI](https://jgi.doe.gov/))
-* UniProtKB/TrEMBL (unreviewed) contains protein sequences associated with computationally generated annotation and large-scale functional characterization. 
-* UniProtKB/Swiss-Prot (reviewed) is a high quality manually annotated and non-redundant protein sequence database, which brings together experimental results, computed features and scientific conclusions.
+* UniprotKB ([UniProt](https://www.uniprot.org))
+** UniProtKB/TrEMBL (unreviewed) contains protein sequences associated with computationally generated annotation and large-scale functional characterization. 
+** UniProtKB/Swiss-Prot (reviewed) is a high quality manually annotated and non-redundant protein sequence database, which brings together experimental results, computed features and scientific conclusions.
 
 
 

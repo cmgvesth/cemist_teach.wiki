@@ -17,7 +17,8 @@ Slides will be provided at the end of the workshop day
     * UniProtKB/TrEMBL (unreviewed) contains protein sequences associated with computationally generated annotation and large-scale functional characterization. 
     * UniProtKB/Swiss-Prot (reviewed) is a high quality manually annotated and non-redundant protein sequence database, which brings together experimental results, computed features and scientific conclusions.
 * InterPro - Protein sequence analysis & classification ([Interpro](https://www.ebi.ac.uk/interpro/))
-* antismash ([antismash 3.0](https://antismash.secondarymetabolites.org))
+* antismash, fungal and bacterial versions ([antismash 3.0](https://antismash.secondarymetabolites.org))
+* MAFFT Multiple alignment program for amino acid or nucleotide sequences ([MAFFT version 7](https://mafft.cbrc.jp/alignment/server/)) 
 
 # R data handling
 * Load local function

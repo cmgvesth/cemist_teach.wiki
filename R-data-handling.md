@@ -13,6 +13,20 @@ sumFunction <- function(number1, number 2){
 ```
 Functions can be made at if required but R comes with a very large set of build in functions which you will be using. When a function is `build in` you can refer to it, simply by name, such as the function `length()` which returns the length of a vector. If a function is not built in it must be defined in the code, such as below or in a separate file. If the function is defined in a separate file, you must `load` the function in. This is done using the `source()` function, which takes the argument of a file path to the file which holds the function.  
 
+### Data type
+
+Data is a widely used word and can cover almost any sort of information. Your name can be a piece of data. The number of letters in your name can also be data. The type of data is something we deal with routinely in our everyday lives. We evaluate numbers according to another set of rules than letters. We put them together differently, letters form words whereas numbers become other numbers when put together. We interpret them differently, words have cultural and language meaning while numbers are unambiguous. And we can do different things with them, we can multiply numbers but not words.
+
+All programming languages deal with data types. These are of huge importance as they determine which operations you can perform on the data. You can not divide two words and get a number, `monkey/dog = ?` but you can calculate the ratio of length of two words length(monkey)/length(dog) = 6/3 = 2. There are several basic R data types that are of frequent occurrence in routine R calculations. Though seemingly innocent, they can still deliver surprises.
+
+* Integer values (from the Latin integer meaning “whole”) are numbers that can be written without a fractional component. For example, 21, 4, 0, and −2048 are integers, while 9.75 and -5.5 are not.
+* Decimal numbers, refers to any number written in decimal notation, although it is more commonly used to refer to numbers that have a fractional part separated from the integer part with a decimal separator (e.g. 11.25). Decimal values are called numerics in R.
+* Logical variables can only take on two values, TRUE or FALSE. A logical value is often created via a comparison between variables.
+* Character objects are used to represent string values in R. A string can be created using single quotes or double quotes, ‘this is a string’ and “this is a string”.
+* Factors are variables which take on a limited number of different values; categorical variables. Categorical variables enter into statistical models differently than continuous variables, storing data as factors insure that the modeling functions will treat such data correctly.
+
+Pay attention to types of data when doing an analysis. R will try to guess the data types when importing data from a file and if the guess is not as you expected, it might interfere with the functions used in later stages.
+
 * Open R studio
 * Create and save a new R script file
 * In this file, use the following commands to read in a SAM file from an NCBI BLASTn database search

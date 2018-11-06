@@ -8,6 +8,8 @@
 https://www.ncbi.nlm.nih.gov/protein/AAA26510.1
 
 # UniProt
+On UniProt you can search for genes by name, organisms or identifiers. From a list of search matches, you can download or compare search results. 
+* Can you think of a reason you would have to download publically available gene/protein or genome sequences? 
 * Go to the UniProt webpage and search for `melA`
 * How many search hits are found? 
 * Under `Popular organisms` in the left, add `Bacillus`, how many hits are found now? 
@@ -19,6 +21,7 @@ https://www.ncbi.nlm.nih.gov/protein/AAA26510.1
 * How many `Similar positions` are found in the alignment? 
 * What is the differences between `Similar positions` and `Identical positions`
 * On the far left is a column with `Annotation` and `Amino acid properties`, what do these tickboxes do?
+* Note the window here where you can paste in a sequence not found in the UniProt hit list. That could be a sequence of a gene/protein that you have from your own work. 
  
 # MAFFT
 The MAFFT server lets you work more on the alignments described above than you can on the UniProt server
@@ -26,5 +29,7 @@ The MAFFT server lets you work more on the alignments described above than you c
 * Load in the file downloaded from UniProt above
 * Click the `submit` button at the very bottom
 * The initial result should be similar to that from UniProt
-* 
+* Click the `View` button and then the `open MSAViewer in a new window`. This will give a colorful and detailed view of the alignment from before. Note that this graphical overview can only be downloaded one "frame" at a time. 
+* Back at the result page, click the `Phylogenetic tree` button, which takes you to a page where you can select how to make the tree. Trees are a good method for visualizing relative distances/relationships between sequences. 
+    * Note here that Neighbor-Joining trees (NJ) require conserved sites across all sequences to make a tree. If one of the sequences is of very different length (by mistake usually) there will be no such sites and a tree cannot be made. MAke sure to inspect the alignment before making a tree. 
 

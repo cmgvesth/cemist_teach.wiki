@@ -1,3 +1,24 @@
+The purpose of the following exercise is to illustrate the advantages and disadvantages of different databases, analysis tools and systems to gain information about protein or gene sequences. Most of the systems have many functionalities and here we will only scratch the surface. You are not required to write down your answers tot he questions below but you are expected to work through each part in class.
+
+# Databases
+## Genomes
+* Pathosystems Resource Integration Center ([PATRIC](https://www.patricbrc.org/))
+* Joint Genome Institute ([JGI](https://jgi.doe.gov/))
+
+## Genes, proteins and genomes
+* National Center for Biotechnology Information ([NCBI](https://www.ncbi.nlm.nih.gov/))
+* UniprotKB ([UniProt](https://www.uniprot.org))
+    * UniProtKB/TrEMBL (unreviewed) contains protein sequences associated with computationally generated annotation and large-scale functional characterization. 
+    * UniProtKB/Swiss-Prot (reviewed) is a high quality manually annotated and non-redundant protein sequence database, which brings together experimental results, computed features and scientific conclusions.
+
+## Functions
+* InterPro - Protein sequence analysis & classification ([Interpro](https://www.ebi.ac.uk/interpro/))
+* antismash, fungal and bacterial versions ([antismash 3.0](https://antismash.secondarymetabolites.org))
+
+## Tools
+* National Center for Biotechnology Information ([NCBI](https://www.ncbi.nlm.nih.gov/))
+* MAFFT Multiple alignment program for amino acid or nucleotide sequences ([MAFFT version 7](https://mafft.cbrc.jp/alignment/server/)) 
+
 # NCBI
 * Go to the NCBI webpage and search for the gene name `melA`
 * What database does the NCBI search engine look in as default (trick question :) )
@@ -23,7 +44,7 @@ On UniProt you can search for genes by name, organisms or identifiers. From a li
 * In the section called `Tree` there is a figure, what does this represent? 
 * On the far left is a column with `Annotation` and `Amino acid properties`, what do these tickboxes do?
 * Note the window here where you can paste in a sequence not found in the UniProt hit list. That could be a sequence of a gene/protein that you have from your own work. 
-* Keep the window with the alingment result open for future reference. 
+* Keep the window with the alignment result open for future reference. 
  
 # MAFFT
 The MAFFT server lets you work more on the alignments described above than you can on the UniProt server

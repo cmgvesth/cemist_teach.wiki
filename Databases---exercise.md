@@ -1,25 +1,14 @@
-The purpose of the following exercise is to illustrate the advantages and disadvantages of different databases, analysis tools and systems to gain information about protein or gene sequences. Most of the systems have many functionalities and here we will only scratch the surface. You are not required to write down your answers tot he questions below but you are expected to work through each part in class.
+The purpose of the following exercise is to illustrate the advantages and disadvantages of different databases, analysis tools and systems to gain information about protein or gene sequences. Most of the systems have many functionalities and here we will only scratch the surface. You are not required to write down your answers tot he questions below but you are expected to work through each part in the class.
 
-# Databases
-## Genomes
-* Pathosystems Resource Integration Center ([PATRIC](https://www.patricbrc.org/))
-* Joint Genome Institute ([JGI](https://jgi.doe.gov/))
+# Patric
+Pathosystems Resource Integration Center ([PATRIC](https://www.patricbrc.org/)) is a source of genomes data as well as online tools for sequences analysis. 
 
-## Genes, proteins and genomes
-* National Center for Biotechnology Information ([NCBI](https://www.ncbi.nlm.nih.gov/))
-* UniprotKB ([UniProt](https://www.uniprot.org))
-    * UniProtKB/TrEMBL (unreviewed) contains protein sequences associated with computationally generated annotation and large-scale functional characterization. 
-    * UniProtKB/Swiss-Prot (reviewed) is a high quality manually annotated and non-redundant protein sequence database, which brings together experimental results, computed features and scientific conclusions.
-
-## Functions
-* InterPro - Protein sequence analysis & classification ([Interpro](https://www.ebi.ac.uk/interpro/))
-* antismash, fungal and bacterial versions ([antismash 3.0](https://antismash.secondarymetabolites.org))
-
-## Tools
-* National Center for Biotechnology Information ([NCBI](https://www.ncbi.nlm.nih.gov/))
-* MAFFT Multiple alignment program for amino acid or nucleotide sequences ([MAFFT version 7](https://mafft.cbrc.jp/alignment/server/)) 
+# JGI
+Joint Genome Institute ([JGI](https://jgi.doe.gov/)) is a source of genomes data as well as online tools for sequences analysis. 
 
 # NCBI
+The National Center for Biotechnology Information ([NCBI](https://www.ncbi.nlm.nih.gov/)) is a source of genomes, gene and protein data as well as literature (PubMed) and many online tools for sequences analysis. 
+
 * Go to the NCBI webpage and search for the gene name `melA`
 * What database does the NCBI search engine look in as default (trick question :) )
 * How many protein entries are found for this search? 
@@ -29,6 +18,10 @@ The purpose of the following exercise is to illustrate the advantages and disadv
 https://www.ncbi.nlm.nih.gov/protein/AAA26510.1
 
 # UniProt
+UniprotKB ([UniProt](https://www.uniprot.org))
+* UniProtKB/TrEMBL (unreviewed) contains protein sequences associated with computationally generated annotation and large-scale functional characterization. 
+* UniProtKB/Swiss-Prot (reviewed) is a high quality manually annotated and non-redundant protein sequence database, which brings together experimental results, computed features and scientific conclusions.
+
 On UniProt you can search for genes by name, organisms or identifiers. From a list of search matches, you can download or compare search results. 
 * Can you think of a reason you would have to download publically available gene/protein or genome sequences? 
 * Go to the UniProt webpage and search for `melA`
@@ -47,7 +40,8 @@ On UniProt you can search for genes by name, organisms or identifiers. From a li
 * Keep the window with the alignment result open for future reference. 
  
 # MAFFT
-The MAFFT server lets you work more on the alignments described above than you can on the UniProt server
+MAFFT Multiple alignment program for amino acid or nucleotide sequences ([MAFFT version 7](https://mafft.cbrc.jp/alignment/server/)). The MAFFT server lets you work more on the alignments described above than you can on the UniProt server.
+
 * Go tot he MAFFT web service
 * Load in the file downloaded from UniProt above
 * Click the `submit` button at the very bottom
@@ -59,3 +53,8 @@ The MAFFT server lets you work more on the alignments described above than you c
 * Inspect the tree and compare it to the tree from UniProt, is there more information in this tree?
 * On the tree result page, note the section on `Result (for external tree viewers)`. Here you can download the tree as a plain text format and view offline in R or my favorite graphical tool [Figtree](http://tree.bio.ed.ac.uk/software/figtree/).  
 
+# InterPro
+InterPro - Protein sequence analysis & classification ([Interpro](https://www.ebi.ac.uk/interpro/))
+
+# Antismash
+antismash, fungal and bacterial versions ([antismash 3.0](https://antismash.secondarymetabolites.org))

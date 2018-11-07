@@ -22,6 +22,8 @@ UniprotKB ([UniProt](https://www.uniprot.org))
 * UniProtKB/TrEMBL (unreviewed) contains protein sequences associated with computationally generated annotation and large-scale functional characterization. 
 * UniProtKB/Swiss-Prot (reviewed) is a high quality manually annotated and non-redundant protein sequence database, which brings together experimental results, computed features and scientific conclusions.
 
+![](https://www.uniprot.org/images/logos/Logo_medium.png)
+
 On UniProt you can search for genes by name, organisms or identifiers. From a list of search matches, you can download or compare search results. 
 * Can you think of a reason you would have to download publically available gene/protein or genome sequences? 
 * Go to the UniProt webpage and search for `melA`
@@ -29,7 +31,7 @@ On UniProt you can search for genes by name, organisms or identifiers. From a li
 * Under `Popular organisms` in the left, add `Bacillus`, how many hits are found now? 
 * Are all these hits from species of Bacillus? 
 * Select five sequences from species of Bacillus (tickbox on the left of the result table)
-* Click the `Download` tab at the top of the table and select FASTA 
+* Click the `Download` tab at the top of the table and select FASTA, save this file for use further down
 * Click the `Align` tab at the top of the table
 * In the new window you will see so-called multiple alignments of the sequences. What does the `*` character indicate in this alignment representation? 
 * How many `Similar positions` are found in the alignment? 
@@ -42,7 +44,7 @@ On UniProt you can search for genes by name, organisms or identifiers. From a li
 # MAFFT
 MAFFT Multiple alignment program for amino acid or nucleotide sequences ([MAFFT version 7](https://mafft.cbrc.jp/alignment/server/)). The MAFFT server lets you work more on the alignments described above than you can on the UniProt server.
 
-* Go tot he MAFFT web service
+* Go to the MAFFT web service, [MAFFT version 7](https://mafft.cbrc.jp/alignment/server/)
 * Load in the file downloaded from UniProt above
 * Click the `submit` button at the very bottom
 * The initial result should be similar to that from UniProt

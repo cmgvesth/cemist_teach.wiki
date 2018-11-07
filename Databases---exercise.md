@@ -2,13 +2,15 @@ The purpose of the following exercise is to illustrate the advantages and disadv
 
 # Patric
 Pathosystems Resource Integration Center ([PATRIC](https://www.patricbrc.org/)) is a source of genomes data as well as online tools for sequences analysis. 
+![PATRIC](https://github.com/cmgvesth/cemist_teach/blob/master/pictures/Screen%20Shot%202018-11-07%20at%2013.57.19.png)
 
 # JGI
 Joint Genome Institute ([JGI](https://jgi.doe.gov/)) is a source of genomes data as well as online tools for sequences analysis. 
+![JGI](https://github.com/cmgvesth/cemist_teach/blob/master/pictures/Screen%20Shot%202018-11-07%20at%2013.57.33.png)
 
 # NCBI
 The National Center for Biotechnology Information ([NCBI](https://www.ncbi.nlm.nih.gov/)) is a source of genomes, gene and protein data as well as literature (PubMed) and many online tools for sequences analysis. 
-
+![NCBI](https://github.com/cmgvesth/cemist_teach/blob/master/pictures/Screen%20Shot%202018-11-07%20at%2013.57.01.png)
 * Go to the NCBI webpage and search for the gene name `melA`
 * What database does the NCBI search engine look in as default (trick question :) )
 * How many protein entries are found for this search? 

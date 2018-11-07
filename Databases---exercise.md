@@ -11,13 +11,34 @@ Joint Genome Institute ([JGI](https://jgi.doe.gov/)) is a source of genomes data
 # NCBI
 The National Center for Biotechnology Information ([NCBI](https://www.ncbi.nlm.nih.gov/)) is a source of genomes, gene and protein data as well as literature (PubMed) and many online tools for sequences analysis. 
 ![NCBI](https://github.com/cmgvesth/cemist_teach/blob/master/pictures/Screen%20Shot%202018-11-07%20at%2013.57.01.png)
+
 * Go to the NCBI webpage and search for the gene name `melA`
 * What database does the NCBI search engine look in as default (trick question :) )
 * How many protein entries are found for this search? 
 * How many gene entries are found for this search? 
-* Refine the search by adding a 
+* Refine the search by using field specification and `AND`/`OR` statements like the following
+    * melA[All Fields] AND ("Bacillus"[Organism] OR "Bacillus"[Organism] OR Bacillus[All Fields])
+* Select the protein entries, you should get a list of the matching protein records from the NCBI protein database 
+* Mark a few of the entries (the tick boxes on the left)
+* Download the FASTA entries by using the `Send to` button, selecting `File` and then FASTA
+* At the top of the search results where should be a grey box with a text similar to `See the results of this search (5 items) in our new Identical Protein Groups database.` Click the results and the help page. What are `Identical Protein Groups`? 
+* From these results, what is the proposed function of melA?
+* There should be five groups of identical proteins for the search you have done. How many sequences are in the largest and the smallest group?
+* If you click on the FASTA entry for one of the groups you get only one sequence, why is that? 
+* Save the FASTA entry for the group with the most member in a file. 
 
-https://www.ncbi.nlm.nih.gov/protein/AAA26510.1
+# InterPro
+InterPro - Protein sequence analysis & classification ([Interpro](https://www.ebi.ac.uk/interpro/)). InterPro is a resource that provides a functional analysis of protein sequences by classifying them into families and predicting the presence of domains and important sites. To classify proteins in this way, InterPro uses predictive models, known as signatures, provided by several different databases (referred to as member databases) that make up the InterPro consortium.
+
+* Open the file you saved for the `melA` sequence on NCBI. Make sure it is an amino acid sequence and not nucleotides. Copy and paste the sequence into the search window, click `Submit`
+* What are `Homologous superfamilies`?
+* Based on these results, what are the proposed functions for `melA`? 
+* What type of information/data is used to describe the function on this protein? 
+* Click on of the `Homologous superfamilies` bars and click on the link to the page describing that family. 
+* Note the written description and references for the domain. 
+* Click the `Proteins matched` on the left, what does this information tell you? 
+* Click the `Species` on the left, what does this information tell you?  
+* Can you download the matched proteins and/or the species sequences? 
 
 # UniProt
 UniprotKB ([UniProt](https://www.uniprot.org))
@@ -30,6 +51,8 @@ On UniProt you can search for genes by name, organisms or identifiers. From a li
 * How many search hits are found? 
 * Under `Popular organisms` in the left, add `Bacillus`, how many hits are found now? 
 * Are all these hits from species of Bacillus? 
+* Open one of the hits in a new tab. From the information in this tab, what is the proposed function of melA? 
+* What is the `Annotation score` and how can this be used? 
 * Select five sequences from species of Bacillus (tickbox on the left of the result table)
 * Click the `Download` tab at the top of the table and select FASTA, save this file for use further down
 * Click the `Align` tab at the top of the table
@@ -55,8 +78,6 @@ MAFFT Multiple alignment program for amino acid or nucleotide sequences ([MAFFT 
 * Inspect the tree and compare it to the tree from UniProt, is there more information in this tree?
 * On the tree result page, note the section on `Result (for external tree viewers)`. Here you can download the tree as a plain text format and view offline in R or my favorite graphical tool [Figtree](http://tree.bio.ed.ac.uk/software/figtree/).  
 
-# InterPro
-InterPro - Protein sequence analysis & classification ([Interpro](https://www.ebi.ac.uk/interpro/))
 
 # Antismash
 antismash, fungal and bacterial versions ([antismash 3.0](https://antismash.secondarymetabolites.org))

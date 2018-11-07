@@ -8,6 +8,20 @@ Pathosystems Resource Integration Center ([PATRIC](https://www.patricbrc.org/)) 
 Joint Genome Institute ([JGI](https://jgi.doe.gov/)) is a source of genomes data as well as online tools for sequences analysis. 
 ![JGI](https://github.com/cmgvesth/cemist_teach/blob/master/pictures/Screen%20Shot%202018-11-07%20at%2013.57.33.png)
 
+* Open the `IMG` from the JGI homepage, under `Data``
+* Search for `Vibrio anguillarum` under the tab `Find Genomes` and `Genome search
+* What is the fucntion of the information in the column `Sequence status`?
+* Beneath the table there is a long list of information you can add to the table, try a few of them, like `* Biosynthetic Cluster Gene Count` what does this information tell you? Remeber to click the `Redisplay` button.
+* Note that the `Export` button will export the table as seen but not the genome data
+* Select all the genomes and add then to `the cart`. Note that in the top of the screen you will not have 6 genomes in your cart. You are automatically moved to the `Genome cart` page. 
+* Select two genomes and click the `Add scaffolds to cart`. This will add the scaffolds of the selected genomes to the scaffolds cart. You are automatically moved to the `Scaffolds cart` page. 
+* Select all the scaffolds and click the `Uload & Export & Save` tab and then the `Fasta Nucleaic acid file`. this will open the data in the browser window as FASTA format. On my computer I then have to copy and paste it into a text file :S You might be able to right click and `save as` a text file but on mine it saves the HTML of the webpage. Try and see what happens. 
+* Check that the number of FASTA entries (lines starting with `>`) is the same as the number of scaffolds in your scaffold cart. Use the search function of your text editor. Note that all scaffolds are saved in the same file like this.
+* This is not a very practical methods for downloading large sets of genomes at once.   
+
+# Antismash
+antismash, fungal and bacterial versions ([antismash 3.0](https://antismash.secondarymetabolites.org)). antiSMASH allows the rapid genome-wide identification, annotation and analysis of secondary metabolite biosynthesis gene clusters in bacterial and fungal genomes. It integrates and cross-links with a large number of in silico secondary metabolite analysis tools that have been published earlier. antiSMASH is powered by several open source tools: NCBI BLAST+, HMMer 3, Muscle 3, Glimmer 3, FastTree, TreeGraph 2, Indigo-depict, PySVG and JQuery SVG.
+
 # NCBI
 The National Center for Biotechnology Information ([NCBI](https://www.ncbi.nlm.nih.gov/)) is a source of genomes, gene and protein data as well as literature (PubMed) and many online tools for sequences analysis. 
 ![NCBI](https://github.com/cmgvesth/cemist_teach/blob/master/pictures/Screen%20Shot%202018-11-07%20at%2013.57.01.png)
@@ -79,5 +93,3 @@ MAFFT Multiple alignment program for amino acid or nucleotide sequences ([MAFFT 
 * On the tree result page, note the section on `Result (for external tree viewers)`. Here you can download the tree as a plain text format and view offline in R or my favorite graphical tool [Figtree](http://tree.bio.ed.ac.uk/software/figtree/).  
 
 
-# Antismash
-antismash, fungal and bacterial versions ([antismash 3.0](https://antismash.secondarymetabolites.org))

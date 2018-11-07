@@ -36,5 +36,5 @@ The MAFFT server lets you work more on the alignments described above than you c
     * Note here that Neighbor-Joining trees (NJ) require conserved sites across all sequences to make a tree. If one of the sequences is of very different length (by mistake usually) there will be no such sites and a tree cannot be made. MAke sure to inspect the alignment before making a tree. 
 * Create the tree using the `GO` button and when it is done, click the `View tree in Phylo.io`
 * Inspect the tree and compare it to the tree from UniProt, is there more information in this tree?
-* On the tree result page, note the section on `Result (for external tree viewers)`. Here you can download the tree as a plain text format and view offline in R or my favorite graphical tool Figtree.  
+* On the tree result page, note the section on `Result (for external tree viewers)`. Here you can download the tree as a plain text format and view offline in R or my favorite graphical tool [Figtree](http://tree.bio.ed.ac.uk/software/figtree/).  
 

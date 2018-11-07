@@ -21,9 +21,7 @@ https://www.ncbi.nlm.nih.gov/protein/AAA26510.1
 UniprotKB ([UniProt](https://www.uniprot.org))
 * UniProtKB/TrEMBL (unreviewed) contains protein sequences associated with computationally generated annotation and large-scale functional characterization. 
 * UniProtKB/Swiss-Prot (reviewed) is a high quality manually annotated and non-redundant protein sequence database, which brings together experimental results, computed features and scientific conclusions.
-
-![](https://www.uniprot.org/images/logos/Logo_medium.png)
-
+![Uniprot](https://github.com/cmgvesth/cemist_teach/blob/master/pictures/Screen%20Shot%202018-11-07%20at%2013.52.16.png)
 On UniProt you can search for genes by name, organisms or identifiers. From a list of search matches, you can download or compare search results. 
 * Can you think of a reason you would have to download publically available gene/protein or genome sequences? 
 * Go to the UniProt webpage and search for `melA`

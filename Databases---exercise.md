@@ -1,17 +1,35 @@
-The purpose of the following exercise is to illustrate the advantages and disadvantages of different databases, analysis tools and systems to gain information about protein or gene sequences. Most of the systems have many functionalities and here we will only scratch the surface. You are not required to write down your answers tot he questions below but you are expected to work through each part in the class.
+The purpose of the following exercise is to illustrate the advantages and disadvantages of different databases, analysis tools and systems to gain information about protein or gene sequences. Most of the systems have many functionalities and here we will only scratch the surface. You are not required to write down your answers to the questions below but you are expected to work through each part in the class.
 
 # Patric
 Pathosystems Resource Integration Center ([PATRIC](https://www.patricbrc.org/)) is a source of genomes data as well as online tools for sequences analysis. 
 ![PATRIC](https://github.com/cmgvesth/cemist_teach/blob/master/pictures/Screen%20Shot%202018-11-07%20at%2013.57.19.png)
 * Open PATRIC website and search for `Vibrio anguillarum` in the search box on the front page
-* Select `Vibrio anguillarum 775` and notice that it has one contig, so one sequenece of DNA representing the chromosome. 
+* Select `Vibrio anguillarum 775` and notice that it has one contig, so one sequence of DNA representing the chromosome. 
 * Notice that on this page there are statistics for both the PATRIC and RefSeq annotations. This is because PATRIC has its own annotation pipeline. 
-* Click the download button and select to download genomics DNA, protein and gene sequences for the PATRIC annotations. This gives you a file for each data type but a download of a single compressed file. 
+* Click the download button and select to download genomic DNA (`*.fna`), protein (`*.faa`), gene sequences (`*.ffn`) and the gene locations (`*.gff`) for the PATRIC annotations. This gives you a file for each data type but a download of a single compressed file. 
 * Go back to the front page and search for `Vibrio anguillarum` again. On the result page, click the `Genome` link to get a list of all the genomes. 
 * Select three genomes and click the Download icon on the right. Under `more options` you get the same options to download as for the single genome. This will again create a zip archive. You do not have to do this, but it is an efficient way of downloading more genomes. 
 
-# Antismash
-antismash, fungal and bacterial versions ([antismash 3.0](https://antismash.secondarymetabolites.org)). antiSMASH allows the rapid genome-wide identification, annotation and analysis of secondary metabolite biosynthesis gene clusters in bacterial and fungal genomes. It integrates and cross-links with a large number of in silico secondary metabolite analysis tools that have been published earlier. antiSMASH is powered by several open source tools: NCBI BLAST+, HMMer 3, Muscle 3, Glimmer 3, FastTree, TreeGraph 2, Indigo-depict, PySVG and JQuery SVG.
+# antiSMASH
+antiSMASH, fungal and bacterial versions ([antismash 3.0](https://antismash.secondarymetabolites.org)). antiSMASH allows the rapid genome-wide identification, annotation, and analysis of secondary metabolite biosynthesis gene clusters in bacterial and fungal genomes. It integrates and cross-links with a large number of in silico secondary metabolite analysis tools that have been published earlier. antiSMASH is powered by several open source tools: NCBI BLAST+, HMMer 3, Muscle 3, Glimmer 3, FastTree, TreeGraph 2, Indigo-depict, PySVG and JQuery SVG.
+
+* Open the antiSMASH server
+* Under `Data Input`, select `Upload file` and then `BROWSE`
+* Select the nucleotide sequence genome FASTA file (*.fna) from the PATRIC download exercise.
+* A new box should appear offering to upload `Feature annotations (optional, GFF3 format)`. This is a file telling where on the DNA sequence the individual genes are found. This information is not normally found in FASTA files of gene sequences.
+* Upload the `*.gff` file from the PATRIC download exercise.
+* If you did not have such a file, antiSMASH can be run without and will go through a process of gene calling for the genomic nucleotide sequence. This takes longer but might sometimes be the easy option.
+* Put your email in the email box and click submit. 
+* Open a new tab with the antiSMASH front page and click the `Open example output` 
+* You will see a table with a very colorful column o the left, listing a number of different clusters. On the top you have a small colorful ball with a number in it, corresponding to the same colors and cluster numbers on the left of the table.
+* Click on one of the clusters. In the panel `Gene cluster description` you will see a line (representing the genomic DNA) and a number of boxes (representing each of the genes in the gene cluster). When you click the genes it will tell you information about the gene and links to several databases and resources.
+* What are the clusters found under the `Homologous gene clusters` panel? 
+* How similar is the best match of `Homologous gene clusters` to the query cluster? 
+* You should receive an email with the antiSMASH result link very soon. Click the link to open.
+* How many clusters were identified? 
+* Click one of the clusters, how similar is the best match of `Homologous gene clusters` to the query cluster? 
+* What is the information under the `Detailed annotation` panel?
+* Can you download the cluster? In what format can you download it?  
 
 # JGI
 Joint Genome Institute ([JGI](https://jgi.doe.gov/)) is a source of genomes data as well as online tools for sequences analysis. 

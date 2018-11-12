@@ -12,7 +12,7 @@ Pathosystems Resource Integration Center ([PATRIC](https://www.patricbrc.org/)) 
 
 # antiSMASH
 antiSMASH, fungal and bacterial versions ([antismash 3.0](https://antismash.secondarymetabolites.org)). antiSMASH allows the rapid genome-wide identification, annotation, and analysis of secondary metabolite biosynthesis gene clusters in bacterial and fungal genomes. It integrates and cross-links with a large number of in silico secondary metabolite analysis tools that have been published earlier. antiSMASH is powered by several open source tools: NCBI BLAST+, HMMer 3, Muscle 3, Glimmer 3, FastTree, TreeGraph 2, Indigo-depict, PySVG and JQuery SVG.
-
+![](https://github.com/cmgvesth/cemist_teach/blob/master/pictures/Screen%20Shot%202018-11-12%20at%2010.05.19.png)
 * Open the antiSMASH server
 * Under `Data Input`, select `Upload file` and then `BROWSE`
 * Select the nucleotide sequence genome FASTA file (*.fna) from the PATRIC download exercise.
@@ -67,7 +67,7 @@ The National Center for Biotechnology Information ([NCBI](https://www.ncbi.nlm.n
 
 # InterPro
 InterPro - Protein sequence analysis & classification ([Interpro](https://www.ebi.ac.uk/interpro/)). InterPro is a resource that provides a functional analysis of protein sequences by classifying them into families and predicting the presence of domains and important sites. To classify proteins in this way, InterPro uses predictive models, known as signatures, provided by several different databases (referred to as member databases) that make up the InterPro consortium.
-
+![](https://github.com/cmgvesth/cemist_teach/blob/master/pictures/Screen%20Shot%202018-11-12%20at%2010.05.26.png)
 * Open the file you saved for the `melA` sequence on NCBI. Make sure it is an amino acid sequence and not nucleotides. Copy and paste the sequence into the search window, click `Submit`
 * What are `Homologous superfamilies`?
 * Based on these results, what are the proposed functions for `melA`? 
@@ -104,7 +104,7 @@ On UniProt you can search for genes by name, organisms or identifiers. From a li
  
 # MAFFT
 MAFFT Multiple alignment program for amino acid or nucleotide sequences ([MAFFT version 7](https://mafft.cbrc.jp/alignment/server/)). The MAFFT server lets you work more on the alignments described above than you can on the UniProt server.
-
+![](https://github.com/cmgvesth/cemist_teach/blob/master/pictures/Screen%20Shot%202018-11-12%20at%2010.05.32.png)
 * Go to the MAFFT web service, [MAFFT version 7](https://mafft.cbrc.jp/alignment/server/)
 * Load in the file downloaded from UniProt above
 * Click the `submit` button at the very bottom

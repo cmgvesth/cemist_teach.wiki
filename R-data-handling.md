@@ -42,13 +42,22 @@ names(nn) <- c("QNAME", "FLAG", "RNAME", "POS", "MAPQ", "CIGAR", "RNEXT",
 * What does the function `names(nn)` do? 
 
 ```
-nn$percent_id <- as.numeric( gsub("PI:f:", "", nn$percent_id) )
-
+nn$percent_id <- gsub("PI:f:", "", nn$percent_id)
+nn$percent_id <- as.numeric( nn$percent_id)
+```
+* What is the effect of each of these commands? 
+* The `unique()` function gives a list of, yes you got it, unique values in a vector
+```
 unique(nn$QNAME)
 unique(nn$RNAME)
-gg <- aggregate(formula = QNAME ~ RNAME, data = nn, FUN=length) # number of hits per query
+```
+* The `aggregate()` function below performs the specific function of counting the number of rows in the dataframe `nn` that have unique combinations of `QNAME` and `RNAME`. The aggregate process involves two stages. First, collate individual cases of raw data together with a grouping variable. Second, perform which calculation you want on each group of cases. These two stages are wrapped into a single function. To perform aggregation, we need to specify three things in the code: (1) The data that we want to aggregate, (2) The variable to group by within the data and (3) The calculation to apply to the groups (what you want to find out).
+```
+gg <- aggregate(formula = QNAME ~ RNAME, data = nn, FUN = length) # number of hits per query
 gg <- aggregate(x = list(nn$percent_id), by = list(nn$RNAME) , FUN=mean ) # average pident per query
+```
 
+```
 library(ggplot2)
 
 ggplot(data = nn, aes(x = RNAME, y = percent_id)) + geom_boxplot()  + theme(axis.text.x = element_text(angle = 90, hjust = 1))

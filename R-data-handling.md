@@ -41,6 +41,7 @@ names(nn) <- c("QNAME", "FLAG", "RNAME", "POS", "MAPQ", "CIGAR", "RNEXT",
 ```
 * What does the function `names(nn)` do? 
 
+```
 nn$percent_id <- as.numeric( gsub("PI:f:", "", nn$percent_id) )
 
 unique(nn$QNAME)

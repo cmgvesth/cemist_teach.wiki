@@ -1,4 +1,4 @@
-### Data type
+# Data type
 
 Data is a widely used word and can cover almost any sort of information. Your name can be a piece of data. The number of letters in your name can also be data. The type of data is something we deal with routinely in our everyday lives. We evaluate numbers according to another set of rules than letters. We put them together differently, letters form words whereas numbers become other numbers when put together. We interpret them differently, words have cultural and language meaning while numbers are unambiguous. And we can do different things with them, we can multiply numbers but not words.
 
@@ -12,7 +12,7 @@ All programming languages deal with data types. These are of huge importance as 
 
 Pay attention to types of data when doing an analysis. R will try to guess the data types when importing data from a file and if the guess is not as you expected, it might interfere with the functions used in later stages.
 
-### Data structures
+# Data structures
 R has five main types of objects to store data: vector, factor, multi-dimensional array, data frame, and list. These objects behave in different ways when exposed to different types of data (e.g. character, numeric, logical).
 
 * Vectors must have their values all of the same mode. If we combine mixed types of data in vectors, they will all be made into strings
@@ -22,7 +22,7 @@ R has five main types of objects to store data: vector, factor, multi-dimensiona
 
 Check the data class/type using the `class()` function. To see the class and examples of data in the data structure using the `str()` function.
 
-#### Assigning values to variables
+## Assigning values to variables
 In R, you can use both `=` and `<-` as assignment operators. So what’s the difference between them and which one should you use?
 The main difference between the two assignment operators is the scope, which is where in the code the variable will be "visible" to the software. It’s easiest to see the difference with an example:
 ```
@@ -35,7 +35,7 @@ Here `x` is declared within the functions scope of the function (the `mean()` fu
 > mean(x <- 1:10)# [1] 5.5
 > x # [1] 1 2 3 4 5 6 7 8 9 10
 ```
-#### Vectors and atomic vectors
+## Vectors and atomic vectors
 The basic data structure in R is the vector. Members of a vector are officially called components. There are four common types of atomic vectors: logical, integer, numeric (double), and character. Atomic vectors are usually created with `c()` function, short for _combine_:
 
 ```
@@ -79,7 +79,7 @@ s[10]
 [1] NA
 ```
 
-#### Lists
+## Lists
 Lists are different from atomic vectors because their elements can be of any type, including lists. You construct lists by using `list()` instead of `c()`:
 
 ```
@@ -94,7 +94,7 @@ $ : num [1:2] 2.3 5.9
 
 Lists are sometimes called recursive vectors because a list can contain other lists. This makes them fundamentally different from atomic vectors. Lists are used to build up many of the more complicated data structures in R. For example, both data frames (described in data frames) and linear models objects (as produced by the `lm()` function) are lists.
 
-#### Multi-dimensional array and matrices
+## Multi-dimensional array and matrices
 Arrays are similar to matrices but can have more than two dimensions. A matrix is simply an array with 2 dimensions. All columns in a matrix must have the same mode (numeric, character, etc.) and the same length. To generate a `5 x 4` numeric matrix use the `matrix()` function. The function takes a vector of values, a value for a number of rows and columns and a number of optional arguments, such as `dimnames` which sets the row and column names.
 
 ```
@@ -123,7 +123,7 @@ R1  1 26
 R2 24 68
 ```
 
-#### Data frames
+## Data frames
 A data frame is more general than a matrix, in that different columns can be of different data types (numeric, character, factor).
 
 ```
@@ -153,7 +153,7 @@ mydata[,"e"]
 Levels: red white
 ```
 
-#### Data frame versus Matrix
+## Data frame versus Matrix
 A single row of a data frame is a one-row data frame, i.e. a list, not a vector. R won’t automatically treat data frame rows as vectors because a data frame's columns can be of different types. So converting them to a vector (which must be all of a single type) would be tricky to generalize. But if in your case you know all your columns are numeric (no characters, factors, etc), you can convert it to a numeric matrix yourself, using the `as.matrix()` function, and **then** treat its rows as vectors.
 
 Create a simple data frame and an empty matrix of the same size

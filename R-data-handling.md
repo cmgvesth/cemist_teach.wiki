@@ -114,3 +114,4 @@ fasta_file <- read.table( file = [PATH], header=TRUE, sep='\t')
 The `read.table` function is not designed to read FASTA files. Although there are external functions that can be installed to deal with FASTA files in R (see the Bioconductor project) we will here use a small function written specifically for this purpose (`cmg_read_fasta.R`). First, we must tell R to look for a function in a specific file, this is done using the source function.
 
 * Open and save the `R` file containing the [`cmg_read_fasta()` function](https://bitbucket.org/tcve/cmgbiotech/raw/151cc1fb9996a740c875b6f1d1ee70ba9f00d12e/functions/cmg_read_fasta.R) 
+* In your own R code, add the line `source('cmg_read_fasta.R')` execute. Note the tick marks around the name of the file and be aware that `source()` looks in the current working directory for the file unless you specify the file path. You should see a function appearing in the `Environment` tab. 

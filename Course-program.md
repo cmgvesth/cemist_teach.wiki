@@ -1,5 +1,5 @@
 # Day 1 - November 28, 2018
-Topic: Comparative genomics and data handling
+Topic: [Comparative genomics and data handling](https://github.com/cmgvesth/cemist_teach/wiki/Comparative-genomics-and-data-handling)
 
 Location: 213 in building 223 
 

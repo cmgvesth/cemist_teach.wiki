@@ -22,7 +22,7 @@ Please have a look at the basic information on [data types and data structures](
 * Create and save a new R script file for today's exercise
 * All code should be written into this file and the file should be saved regularly! Use the `#` character to make text/notes. Note not to use special characters like the danish æ/ø/å. 
 * Use the following commands to read in a SAM file from an NCBI BLASTn database search
-* Download the file from here: [Online BLAST output in SAM format](https://github.com/cmgvesth/cemist_teach/blob/master/comparative_genomics/sam_Y0B918VA015-Alignment.sam) 
+* Open and save the file from here: [Online BLAST output in SAM format](https://raw.githubusercontent.com/cmgvesth/cemist_teach/master/comparative_genomics/sam_Y0B918VA015-Alignment.sam) 
 * Instead of `[PATH]`, write the actual path to where the file is. Remember that the path should be in quotations marks, a character string. 
  
 The function used to read in this file is `read.table`. It takes an argument `file` which is the name and path for a specific file on the computer. It also takes an argument called `comment.char` short for 'comment character' which is a symbol or pattern in the file used to denote lines that are comments and not data. Open the SAM file as text in R to see that `@` is used as a comment character in SAM files.

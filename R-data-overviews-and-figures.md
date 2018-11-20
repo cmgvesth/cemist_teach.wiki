@@ -20,9 +20,15 @@ allFSA <- rbind(orgA, orgB, orgC, orgD)
 * Install the package `ggplot2` using the `Packages` tab or the function `install.packages('ggplot2')` in the Console. If you choose the `install.packages()` option, pay attention to that your computer may require you to use single or double quotes around the function name. Note the quotation marks when referring to the package name.
 * Load the package using the `Packages` tab or the function `library('ggplot2')` in the `Console`
 
-Note that the package is named `ggplot2` but the function is called simply `ggplot`. The `ggplot` ([ggplot2.org](https://ggplot2.tidyverse.org/)) library uses a concept of layers to build a plot one element at a time. The first step is to define the data to be plotted. The most important page for `ggplot` is the documentation pages ([docs.ggplot2.org/current/](https://ggplot2.tidyverse.org/reference/)) where you can find examples of almost all uses of the `ggplot` functions. We will use a set of gene counts to illustrate the functionalities of `ggplot`. More details on `ggplot` can be found in this very good introduction [Harvard plotting with `ggplot`](https://cmgbiotech.files.wordpress.com/2016/11/introduction-to-r-graphics-with-_code_ggplot2__code_.pdf).
-
-
+Note that the package is named `ggplot2` but the function is called simply `ggplot`. The `ggplot` ([ggplot2.org](https://ggplot2.tidyverse.org/)) library uses a concept of layers to build a plot one element at a time. The first step is to define the data to be plotted. The most important page for `ggplot` is the documentation pages ([docs.ggplot2.org/current/](https://ggplot2.tidyverse.org/reference/)) where you can find examples of almost all uses of the `ggplot` functions. We will use a set of gene counts to illustrate the functionalities of `ggplot`. More details on `ggplot` can be found in this very good introduction [Harvard plotting with `ggplot`](https://cmgbiotech.files.wordpress.com/2016/11/introduction-to-r-graphics-with-_code_ggplot2__code_.pdf). The `ggplot()` function is used to set the data for the plotting. It is then combined with other functions to create different plots. 
 ```
 ggplot(data = allFSA, aes(x = orgname, y = length)) + geom_boxplot()
 ``` 
+In `ggplot` land, aesthetic, or `aes` for short, means 'something you can see'. Examples include:
+
+- position (i.e., on the x and y axes)
+- color (“outside” color)
+- fill (“inside” color)
+- shape (of points)
+- line type
+- size

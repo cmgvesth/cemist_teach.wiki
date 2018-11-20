@@ -22,18 +22,6 @@ Figures and tables from practical exercises
 ## Day 2: [Metagenomics, transcriptomics, Linux and statistics](https://github.com/cmgvesth/cemist_teach/wiki/Metagenomics,-transcriptomics,-Linux-and-statistics)
 Responsible: Michael Lentz Strube
 ### Learning objectives
-* Clean and assemble paired-end sequencing reads
-* Create an OTU table
-* Assign taxonomy to OTUs
-* Visualize different levels of community diversity
-
-### Deliverables
-Figures showing rarefaction curves, community composition, and measures of alpha- and beta- diversity
-
-## Day 3: [Amplicon sequence analysis](https://github.com/cmgvesth/cemist_teach/wiki/Amplicon-sequence-analysis)
-Responsible: Mikkel Bentzon-Tilia
-
-### Learning objectives
 * Being capable of running commands in the linux terminal
 * Preprocessing sequence data
 * Assembling a metagenome
@@ -43,6 +31,18 @@ Responsible: Mikkel Bentzon-Tilia
 
 ### Deliverables
 Figure on phylogenetics in metagenome and table of differential expression
+
+## Day 3: [Amplicon sequence analysis](https://github.com/cmgvesth/cemist_teach/wiki/Amplicon-sequence-analysis)
+Responsible: Mikkel Bentzon-Tilia
+
+### Learning objectives
+* Clean and assemble paired-end sequencing reads
+* Create an OTU table
+* Assign taxonomy to OTUs
+* Visualize different levels of community diversity
+
+### Deliverables
+Figures showing rarefaction curves, community composition, and measures of alpha- and beta- diversity
 
 
   

@@ -8,10 +8,3 @@ Vesth TC et. al. Nat Genet. 2018 Oct 22. doi: 10.1038/s41588-018-0246-1. PMID: 3
 
 # Materials
 Slides will be provided at the end of the workshop day 
-
-# After the completion of this workshop you should be able to: 
-* List at least three different databases of genomic data and the relevant context in which to use each
-* Download data from at least three different databases
-* Load data into R from files
-* List at least two different figure types that can be used to illustrate basic statistical parameters for quality control of genome data
-* Create at least one table and two figures to describe the genome data of at least 8 different genome sequences

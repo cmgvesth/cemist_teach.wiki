@@ -24,11 +24,4 @@ Note that the package is named `ggplot2` but the function is called simply `ggpl
 ```
 ggplot(data = allFSA, aes(x = orgname, y = length)) + geom_boxplot()
 ``` 
-In `ggplot` land, aesthetic, or `aes` for short, means 'something you can see'. Examples include:
-
-- position (i.e., on the x and y axes)
-- color (“outside” color)
-- fill (“inside” color)
-- shape (of points)
-- line type
-- size
+In `ggplot` land, aesthetic, or `aes` for short, means 'something you can see'. Examples include: position (i.e., on the x and y axes), color ('outside' color), fill ('inside' color), shape (of points), line type and size (points). 

@@ -5,7 +5,7 @@ The course is a three-day workshop, with preseeding homework and hands-on exerci
 
 # [Homework](https://github.com/cmgvesth/cemist_teach/wiki/Homework), to be done before the workshop 
 
-# Course program - see details ([program](https://github.com/cmgvesth/cemist_teach/wiki/Course-program))
+# (Course program)(https://github.com/cmgvesth/cemist_teach/wiki/Course-program)
 
 
 

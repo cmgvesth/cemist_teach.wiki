@@ -115,3 +115,7 @@ The `read.table` function is not designed to read FASTA files. Although there ar
 
 * Open and save the `R` file containing the [`cmg_read_fasta()` function](https://bitbucket.org/tcve/cmgbiotech/raw/151cc1fb9996a740c875b6f1d1ee70ba9f00d12e/functions/cmg_read_fasta.R) 
 * In your own R code, add the line `source('cmg_read_fasta.R')` execute. Note the tick marks around the name of the file and be aware that `source()` looks in the current working directory for the file unless you specify the file path. You should see a function appearing in the `Environment` tab. 
+
+* Which arguments does the `cmg_read_fasta()` function take? You can find the inputs for the function in your `Environment` tab and under `Functions` header.
+* Run the function `cmg_read_fasta()` (store it in the `fasta_file` object) to read in the downloaded FASTA file and setting each argument. You can set the `orgname` to anything you like.  
+* The function adds columns to the data which were not there before, what are these, where do those values come from and what are the column types?

@@ -7,7 +7,7 @@ Location: 213 in building 223
 * 10:00 - 11:00 - Lecture, comparative genomics in science 
 * 11:00 - 12:00 - [Exercise](https://github.com/cmgvesth/cemist_teach/wiki/Databases---exercise), where does the data come from
 * 12:00 - 13:00 - Lunch
-* 13:00 - 14:00 - Exercise, reading data in R
+* 13:00 - 14:00 - [Exercise](https://github.com/cmgvesth/cemist_teach/wiki/R-data-handling), reading data in R
 * 14:00 - 15:00 - Exercise, data overviews
 * 15:00 - 16:00 - Lecture
 * 16:00 - 17:00 - Exercise, figures

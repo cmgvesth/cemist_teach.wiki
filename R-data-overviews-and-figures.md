@@ -26,9 +26,5 @@ ggplot(data = allFSA, aes(x = orgname, y = length)) + geom_boxplot()
 ``` 
 In `ggplot` land, aesthetic, or `aes` for short, means 'something you can see'. Examples include position (i.e., on the x and y-axes), color ('outside' color), fill ('inside' color), shape (of points), line type and size (points). 
 
-* Run the `ggplot` example above and add the `fill` argument to the function call. You can pick whatever color you like. You can refer to colors by name (red, blue, green) or by HEX key (if you know those by heart ;), such as '#4286f4' for a blue. Note that you have to state the color in quotes regardless. 
-
-```
-ggplot(data = allFSA, aes(x = orgname, y = length, fill = 'red')) + geom_boxplot()
-ggplot(data = allFSA, aes(x = orgname, y = length)) + geom_boxplot(fill = 'red')
-```
+* Run the `ggplot` example above and add the `fill` argument to the `geom_boxplot()` function call, not the `ggplot()` function. You can pick whatever color you like. You can refer to colors by name (red, blue, green) or by HEX key (if you know those by heart ;), such as '#4286f4' for a blue. Note that you have to state the color in quotes regardless. 
+* Remove the fill argument again. In the `ggplot()` function, ass a fill argument within the `aes()` and set this equal to `orgname`. What does this do

@@ -59,7 +59,16 @@ nn$percent_id <- as.numeric( nn$percent_id)
 unique(nn$QNAME)
 unique(nn$RNAME)
 ```
-* The `aggregate()` function below performs the specific function of counting the number of rows in the dataframe `nn` that have unique combinations of `QNAME` and `RNAME`. The aggregate process involves two stages. First, collate individual cases of raw data together with a grouping variable. Second, perform which calculation you want on each group of cases. These two stages are wrapped into a single function. To perform aggregation, we need to specify three things in the code: (1) The data that we want to aggregate, (2) The variable to group by within the data and (3) The calculation to apply to the groups (what you want to find out).
+
+## Summarize data with `aggregate()`
+The `aggregate()` function below performs the specific function of counting the number of rows in the dataframe `nn` that have unique combinations of `QNAME` and `RNAME`. The aggregate process involves two stages. 
+* First, collate individual cases of raw data together with a grouping variable. 
+* Second, perform which calculation you want on each group of cases. 
+
+These two stages are wrapped into a single function. To perform aggregation, we need to specify three things in the code
+* The data that we want to aggregate
+* The variable to group by within the data
+* The calculation to apply to the groups (what you want to find out).
 ```
 gg <- aggregate(formula = QNAME ~ RNAME, data = nn, FUN = length) # number of hits per query
 gg <- aggregate(x = list(nn$percent_id), by = list(nn$RNAME) , FUN=mean ) # average pident per query

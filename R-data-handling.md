@@ -1,6 +1,6 @@
 Before we get started we need to get a few concepts sorted out. You are not expected to type in all of the following code until you reach the **Exercise**. For now, just read through and look back for future reference. 
 
-# Basic usefull concepts
+# Basic useful concepts
 ## File path
 A path is the location of a file or program on a computer. When a file is saved on the `Desktop` of your computer the path to that files is actually `/harddrive/username/Desktop/filename`. The path is completely unique to a specific file. That is how you can have many files on your computer called `ticket.pdf` but not in the same folder. If you open your computer and go to your file browser, you can click your way to a view of files on your `Desktop` or in your `Documents` folder. Effectively, by clicking around like this, you are changing what is called the `working directory` which is where the computer will be looking for files. When you click a file on in your `Documents` folder you are referring to the file by it's `relative` path, as you are already telling the computer to look at that file with that name inside the `Documents` folder. If you search your computer for a file called `tickets.pdf` you will get a number of suggestions, each with an `absolute` path to the file, telling you exactly where on the computer the file is. Keeping track of working directories and file path is not difficult once it becomes a habit. 
 
@@ -20,9 +20,9 @@ Please have a look at the basic information on [data types and data structures](
 # Exercises
 
 ## BLAST comparisons
-One of the most common operations in comparative genomics is the alignment. When making an alignment of two sequences (amino acids, nucleotides, sentences from a book) we measure how many changes would have to be made to make one sequence into another, which in turn gives us an idea of how similar the sequences are. There are many different ways of making alignments, that means, different software as well as different algorithms. Note that different software can use the same algorithm. The most widely used algorithm is the BLAST. BLAST has been implemented in many different software. 
+One of the most common operations in comparative genomics is the alignment. When making an alignment of two sequences (amino acids, nucleotides, sentences from a book) we measure how many changes would have to be made to make one sequence into another, which in turn gives us an idea of how similar the sequences are. There are many different ways of making alignments, that means, different software as well as different algorithms. Note that different software can use the same algorithm. The most widely used algorithm is the BLAST. BLAST has been implemented in much different software. 
 
-A common way of using alignments is to compare a single gene/protein sequence to a set (a database) of sequences with known functions. When we run a BLAST comparison of a gene sequence on the NCBI BLAST webserver, we compare the sequence to the Non-redundant DNA database (nr). In the following you will work with the output of such an NCBI BLAST nr search, where the results have been downloaded as a `SAM` format.  
+A common way of using alignments is to compare a single gene/protein sequence to a set (a database) of sequences with known functions. When we run a BLAST comparison of a gene sequence on the NCBI BLAST web server, we compare the sequence to the Non-redundant DNA database (nr). In the following, you will work with the output of such an NCBI BLAST nr search, where the results have been downloaded as a `SAM` format.  
 
 * Open R studio
 * Create and save a new R script file for today's exercise
@@ -73,24 +73,44 @@ These two stages are wrapped into a single function. To perform aggregation, we 
 * The calculation to apply to the groups (what you want to find out).
 You can look at the official R documentation for `aggregate()` [here](https://www.rdocumentation.org/packages/stats/versions/3.5.1/topics/aggregate)
 
-The `aggregate()` function below performs the specific function of counting the number of rows in the dataframe `nn` that have unique combinations of `QNAME` and `RNAME`.
+The `aggregate()` function below performs the specific function of counting the number of rows in the dataframe `nn` that have unique combinations of `QNAME` and `RNAME`. It uses the `formular=` argument to specify the grouping of the data. 
 ```
-# Number of hits/rows in dataframe (nn) per query sequence (QNAME)
-* Using the aggregate formular argument
-one_2_one <- aggregate(formula = QNAME ~ RNAME, data = nn, FUN = length)
-one_2_many <- aggregate(breaks ~ wool + tension, data = warpbreaks, mean)
-many_2_one <- aggregate(cbind(Ozone, Temp) ~ Month, data = airquality, mean)
-many_2_many <- aggregate(cbind(ncases, ncontrols) ~ alcgp + tobgp, data = esoph, sum)
-
+one_2_one_count <- aggregate(formula = QNAME ~ RNAME, data = nn, FUN = length)
+one_2_one_mean <- aggregate(formula = percent_id ~ QNAME, data = nn, FUN = mean)
+one_2_many_count <- aggregate(formula = QNAME ~ RNAME + POS, data = nn, FUN = length)
 ```
 * What is the format of the output? 
-* What does the `formula = ` argument do? 
+* What does the `formula = ` argument do?
+* Why are there multiple rows for some but not all `RNAME` values in the `one_2_many_count` dataframe? Open the `nn` dataframe from the Rstudio `Environment` tab and searchf for one of the `RNAME` in the searchbox in the upper right corner.   
+* The following example uses the `by = ` argument. What does this code calculate? What does this way of using `aggregate()` do to the column names? 
 ```
-gg <- aggregate(x = list(nn$percent_id), by = list(nn$RNAME) , FUN=mean ) # average pident per query
+gg <- aggregate(x = list(nn$percent_id), by = list(nn$RNAME) , FUN = mean )
 ```
 
+## Protein FASTA files
+FASTA files are the most common format of biological sequence data. In the core of it, FASTA formatted files are plain text files and can be opened in any text editor. Do not use software like Word to open such files, as that changes the basic file format. The FASTA format is a type of file structure which associates a piece of data with some information about the data. It is often used in bioinformatics because it allows for metadata to be directly linked to a sequence. The syntax of the FASTA format looks as follows: 
 ```
-library(ggplot2)
+>jgi|Aspfu1|1|Afu1g00100_mRNA
+ATGAGCGTTCGTCAAGTTCCAAAGCAAAGACGCACTTTGATCGAGTTTTCAGCGTTCAAGGAGGTCCCGT
+GTATGCTGTTCTGCGTAGCGATGTTCTTTGGTTATATTGGATTCTTCAACCCCATTTTCTACATCGAAGC
+GTTTGCTATCCAAAAGCATGCAATGGGAGAGACGCTTGCATTCCACCTTATCTCGATCCTAAATGCCACC
+CATCGGTACGACAGGTGTTCTCCTCTTTTTCGCCAATCATCTAAAAAGAAGAACAAATTAG
+>jgi|Aspfu1|2|Afu1g00110_mRNA
+ATGCACTCCTGGATCGATATCCCCCTTCGTGATGGAAAAGACGCGGATGAGTGGGAATTAACTGAATCCA
+AAGCCATCGCCAACATCGACCAGTGGTATCAAGAAGGACGACTGCTCTTCCCCCGCGATTCCCTCCAGGA
+GTGGACATTGCCCGTCCACTGGCTCTCATCTGGTGTACTGTTAAAGACAAAGATCCGGAACACGCCCTGT
+AG
+```  
+The consensus format is a header specified by the `>` symbol, followed by some sort of data. The content of the header is however not standardized and can contain as much or little information as can be imagined. The only rule is that the header must be unique within the file.
 
-ggplot(data = nn, aes(x = RNAME, y = percent_id)) + geom_boxplot()  + theme(axis.text.x = element_text(angle = 90, hjust = 1))
+* Open and save the FASTA file from here: [protein FASTA file](https://raw.githubusercontent.com/cmgvesth/cemist_teach/master/comparative_genomics/Aspfo1_GeneCatalog_transcripts_20120615.nt.fasta.txt) 
+* Again, use the `read.table()` function to read in the file. Here you can use the `header = ` argument to indicate if the file has a header or not (values for this argument are TRUE or FALSE) and the `sep = ` argument to tell the function which column separator is used in the file.
+
 ```
+fasta_file <- read.table( file = [PATH], header=TRUE, sep='\t')
+```
+* Look at the resulting data structure. Does it associate the sequence data with the header? 
+
+The `read.table` function is not designed to read FASTA files. Although there are external functions that can be installed to deal with FASTA files in R (see the Bioconductor project) we will here use a small function written specifically for this purpose (`cmg_read_fasta.R`). First we must tell R to look for a function in a specific file, this is done using the source function.
+
+* Open and save the `R` file containing the [`cmg_read_fasta()` function] (https://bitbucket.org/tcve/cmgbiotech/raw/151cc1fb9996a740c875b6f1d1ee70ba9f00d12e/functions/cmg_read_fasta.R) 

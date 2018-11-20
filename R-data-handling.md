@@ -20,9 +20,9 @@ Please have a look at the basic information on [data types and data structures](
 # Exercises
 
 ## BLAST comparisons
-One of the most common operations in comparative genomics is the alignment. When making an alignment of two sequences (amino acids, nucleotides, sentences from a book) we measure how many changes would have to be made to make one sequence into another, which in turn gives us an idea of how similar the sequences are. There are many different ways of making alignments, that means, different software as well as different algorithms. Note that different software can use the same algorithm. The most widely used algorithm is the BLAST. BLAST has been implemented in many different softwares. 
+One of the most common operations in comparative genomics is the alignment. When making an alignment of two sequences (amino acids, nucleotides, sentences from a book) we measure how many changes would have to be made to make one sequence into another, which in turn gives us an idea of how similar the sequences are. There are many different ways of making alignments, that means, different software as well as different algorithms. Note that different software can use the same algorithm. The most widely used algorithm is the BLAST. BLAST has been implemented in many different software. 
 
-A common way of using alingments is to compare a single gene/protein sequence to a set (a database) of sequences with known functions. When we run a BLAST comparison of a gene sequence on the NCBI BLAST webserver, we compare the sequence to the Non-redundant DNA database (nr). In the following you will work with the output of such a NCBI BLAST nr search, where the results ahve been downloaded as a `SAM` format.  
+A common way of using alignments is to compare a single gene/protein sequence to a set (a database) of sequences with known functions. When we run a BLAST comparison of a gene sequence on the NCBI BLAST webserver, we compare the sequence to the Non-redundant DNA database (nr). In the following you will work with the output of such an NCBI BLAST nr search, where the results have been downloaded as a `SAM` format.  
 
 * Open R studio
 * Create and save a new R script file for today's exercise
@@ -48,12 +48,14 @@ names(nn) <- c("QNAME", "FLAG", "RNAME", "POS", "MAPQ", "CIGAR", "RNEXT",
     "int_aling_score", "evalue", "int_edit_dist", "percent_id", "bitscore"	)
 ```
 * What does the function `names(nn)` do? 
+* Look at the values in the `percent_id` column, what is the format of the data, is it a number or text or both?
+* Could you calculate a mean vlaue for the percent identety scores as the values look?  
 
 ```
 nn$percent_id <- gsub("PI:f:", "", nn$percent_id)
 nn$percent_id <- as.numeric( nn$percent_id)
 ```
-* What is the effect of each of these commands? 
+* What is the effect of each of these commands? How could this be usefull? 
 * The `unique()` function gives a list of, yes you got it, unique values in a vector
 ```
 unique(nn$QNAME)
@@ -61,7 +63,7 @@ unique(nn$RNAME)
 ```
 
 ## Summarize data with `aggregate()`
-The `aggregate()` function below performs the specific function of counting the number of rows in the dataframe `nn` that have unique combinations of `QNAME` and `RNAME`. The aggregate process involves two stages. 
+When you aggregate data, you replace groups of observations with summary statistics based on those observations. The aggregate process involves two stages. 
 * First, collate individual cases of raw data together with a grouping variable. 
 * Second, perform which calculation you want on each group of cases. 
 
@@ -69,8 +71,21 @@ These two stages are wrapped into a single function. To perform aggregation, we 
 * The data that we want to aggregate
 * The variable to group by within the data
 * The calculation to apply to the groups (what you want to find out).
+You can look at the official R documentation for `aggregate()` [here](https://www.rdocumentation.org/packages/stats/versions/3.5.1/topics/aggregate)
+
+The `aggregate()` function below performs the specific function of counting the number of rows in the dataframe `nn` that have unique combinations of `QNAME` and `RNAME`.
 ```
-gg <- aggregate(formula = QNAME ~ RNAME, data = nn, FUN = length) # number of hits per query
+# Number of hits/rows in dataframe (nn) per query sequence (QNAME)
+* Using the aggregate formular argument
+one_2_one <- aggregate(formula = QNAME ~ RNAME, data = nn, FUN = length)
+one_2_many <- aggregate(breaks ~ wool + tension, data = warpbreaks, mean)
+many_2_one <- aggregate(cbind(Ozone, Temp) ~ Month, data = airquality, mean)
+many_2_many <- aggregate(cbind(ncases, ncontrols) ~ alcgp + tobgp, data = esoph, sum)
+
+```
+* What is the format of the output? 
+* What does the `formula = ` argument do? 
+```
 gg <- aggregate(x = list(nn$percent_id), by = list(nn$RNAME) , FUN=mean ) # average pident per query
 ```
 

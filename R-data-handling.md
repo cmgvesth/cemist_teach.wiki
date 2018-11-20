@@ -119,3 +119,8 @@ The `read.table` function is not designed to read FASTA files. Although there ar
 * Which arguments does the `cmg_read_fasta()` function take? You can find the inputs for the function in your `Environment` tab and under `Functions` header.
 * Run the function `cmg_read_fasta()` (store it in the `fasta_file` object) to read in the downloaded FASTA file and setting each argument. You can set the `orgname` to anything you like.  
 * The function adds columns to the data which were not there before, what are these, where do those values come from and what are the column types?
+* Make a box plot, what does this tell you? 
+```
+boxplot(x = myData$length)
+``` 
+

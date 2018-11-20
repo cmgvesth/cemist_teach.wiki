@@ -1,9 +1,10 @@
 Before we get started we need to get a few concepts sorted out. You are not expected to type in all of the following code until you reach the **Exercise**. For now, just read through and look back for future reference. 
 
-### File path
+# Basic usefull concepts
+## File path
 A path is the location of a file or program on a computer. When a file is saved on the `Desktop` of your computer the path to that files is actually `/harddrive/username/Desktop/filename`. The path is completely unique to a specific file. That is how you can have many files on your computer called `ticket.pdf` but not in the same folder. If you open your computer and go to your file browser, you can click your way to a view of files on your `Desktop` or in your `Documents` folder. Effectively, by clicking around like this, you are changing what is called the `working directory` which is where the computer will be looking for files. When you click a file on in your `Documents` folder you are referring to the file by it's `relative` path, as you are already telling the computer to look at that file with that name inside the `Documents` folder. If you search your computer for a file called `tickets.pdf` you will get a number of suggestions, each with an `absolute` path to the file, telling you exactly where on the computer the file is. Keeping track of working directories and file path is not difficult once it becomes a habit. 
 
-### Function
+## Function
 A function in R is a piece of code that performs a specific action on whatever argument it is given. Let us say we define a function (`sumFunction`), it takes to arguments (`number1`, `number2`), sums them up and returns back the sum. Every time we use this function it will perform the same action with whatever arguments we provide. 
 ```
 sumFunction <- function(number1, number 2){
@@ -17,6 +18,9 @@ Functions can be made at if required but R comes with a very large set of build 
 Please have a look at the basic information on [data types and data structures](https://github.com/cmgvesth/cemist_teach/wiki/R-data-types-and-structures) in R if you are not familiar with this already.
  
 # Exercises
+
+## BLAST comparisons
+One of the most common operations in comparative genomics is the alignment. When making an alignment of two sequences (amino acids, nucleotides, sentences from a book) we measure how many changes would have to be made to make one sequence into another, which in turn gives us an idea of how similar the sequences are. There are many different ways of making alignments, that means, different software as well as different algorithms. Note that different software can use the same algorithm. The most widely used algorithm is the BLAST. BLAST has been implemented in many different software. 
 
 * Open R studio
 * Create and save a new R script file for today's exercise

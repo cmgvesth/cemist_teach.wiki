@@ -20,19 +20,22 @@ Please have a look at the basic information on [data types and data structures](
 # Exercises
 
 ## BLAST comparisons
-One of the most common operations in comparative genomics is the alignment. When making an alignment of two sequences (amino acids, nucleotides, sentences from a book) we measure how many changes would have to be made to make one sequence into another, which in turn gives us an idea of how similar the sequences are. There are many different ways of making alignments, that means, different software as well as different algorithms. Note that different software can use the same algorithm. The most widely used algorithm is the BLAST. BLAST has been implemented in many different software. 
+One of the most common operations in comparative genomics is the alignment. When making an alignment of two sequences (amino acids, nucleotides, sentences from a book) we measure how many changes would have to be made to make one sequence into another, which in turn gives us an idea of how similar the sequences are. There are many different ways of making alignments, that means, different software as well as different algorithms. Note that different software can use the same algorithm. The most widely used algorithm is the BLAST. BLAST has been implemented in many different softwares. 
+
+A common way of using alingments is to compare a single gene/protein sequence to a set (a database) of sequences with known functions. When we run a BLAST comparison of a gene sequence on the NCBI BLAST webserver, we compare the sequence to the Non-redundant DNA database (nr). In the following you will work with the output of such a NCBI BLAST nr search, where the results ahve been downloaded as a `SAM` format.  
 
 * Open R studio
 * Create and save a new R script file for today's exercise
 * All code should be written into this file and the file should be saved regularly! Use the `#` character to make text/notes. Note not to use special characters like the danish æ/ø/å. 
-* Use the following commands to read in a SAM file from an NCBI BLASTn database search
 * Open and save the file from here: [Online BLAST output in SAM format](https://raw.githubusercontent.com/cmgvesth/cemist_teach/master/comparative_genomics/sam_Y0B918VA015-Alignment.sam) 
-* Instead of `[PATH]`, write the actual path to where the file is. Remember that the path should be in quotations marks, a character string. 
- 
-The function used to read in this file is `read.table`. It takes an argument `file` which is the name and path for a specific file on the computer. It also takes an argument called `comment.char` short for 'comment character' which is a symbol or pattern in the file used to denote lines that are comments and not data. Open the SAM file as text in R to see that `@` is used as a comment character in SAM files.
+* Use the following commands to read in a SAM file from an NCBI BLASTn database search
+* NOTE: Instead of `[PATH]`, write the actual path to where the file is. Remember that the path should be in quotations marks, a character string. 
 ```
 nn <- read.table(file = '[PATH]', comment.char = '@')
 ```
+ 
+The function used to read in this file is `read.table`. It takes an argument `file` which is the name and path for a specific file on the computer. It also takes an argument called `comment.char` short for 'comment character' which is a symbol or pattern in the file used to denote lines that are comments and not data. Open the SAM file as text in R to see that `@` is used as a comment character in SAM files.
+
 * Use the `Environment` tab to click and inspect the `nn` object
 * use the function `class()` to inspect the `nn` object 
 * What type of data structure is `nn`? 

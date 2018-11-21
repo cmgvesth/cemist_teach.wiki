@@ -103,8 +103,8 @@ pcount <- aggregate(allFSA$length, by = list(allFSA$orgname), FUN=summary)
 * Use the `pcount` dataframe to create a heatmap with one axis being the organisms and the other the protein length summary values from `pcount`. Adjust `rownames()`, `colnames()`, `margins` and other relevant parameters. 
 * This is not a `ggplot()` and can not be saved using `ggsave()`. Other plots can be saved as follows:
 ```
-pdf(file = '[FILENAME]')
-heatmap.2(matrix)
-dev.off()
+pdf(file = '[FILENAME]') # open a pdf file
+heatmap.2(matrix) # write into the pdf
+dev.off() # close the pdf
 ```
 

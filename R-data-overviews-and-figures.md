@@ -94,3 +94,17 @@ main = 'Example heatmap', trace="none")
 ```
 
 The `trace="none"` option removes a default, which is to add a line to each column, which I find distracting. The distance of the line from the center of each color-cell is proportional to the size of the measurement.
+
+## Protein count summary
+* Use `aggregate()` to make a summary table for the protein lengths like shown below. What values are calculated?
+```
+pcount <- aggregate(allFSA$length, by = list(allFSA$orgname), FUN=summary)
+```
+* Use the `pcount` dataframe to create a heatmap with one axis being the organisms and the other the protein length summary values from `pcount`. Adjust `rownames()`, `colnames()`, `margins` and other relevant parameters. 
+* This is not a `ggplot()` and can not be saved using `ggsave()`. Other plots can be saved as follows:
+```
+pdf(file = '[FILENAME]')
+heatmap.2(matrix)
+dev.off()
+```
+

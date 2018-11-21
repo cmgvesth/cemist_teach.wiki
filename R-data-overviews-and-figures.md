@@ -1,3 +1,4 @@
+# Protein sequence lengths
 
 * Download these four different FASTA files, read them into four different objects, like the illustrative example below.
  * [Aspamb1_GeneCatalog_proteins_20160910.aa.fasta](https://raw.githubusercontent.com/cmgvesth/cemist_teach/master/comparative_genomics/Aspamb1_GeneCatalog_proteins_20160910.aa.fasta)
@@ -42,3 +43,54 @@ p4 <- ggplot(data=allFSA, aes(x = length, fill = orgname)) + geom_histogram() + 
 ```
 ggsave(plot = p1, filename = '[filename]', device = 'pdf')
 ```
+
+# Heatmaps
+
+Heatmaps were widely used in the analysis of gene expression and were made in white to red colors resembling fire, hence the name. Heatmaps are basically a matrix of data where the color intensity of the individual cells corresponds to a value.
+The most common function for making heatmaps are the built-in heatmap and heatmap.2 which is part of the `gplots` package. The `heatmap.2` offers more control of the plot like `ggplot` does for other types of plot. Although it is possible to make heatmaps in `ggplot` it is not straightforward and I would advise using `heatmap.2`. For now, we will use the `heatmap.2()` function.
+
+```
+library(gplots)
+
+organisms <- c('orgA', 'orgB', 'orgC', 'orgD')
+measure1 <- c(1,2,1,2)
+measure2 <- c(4,3,5,6)
+measure3 <- c(2,1,1,1)
+measure4 <- c(6,5,6,5)
+measureData <- data.frame(organisms, measure1, measure2, measure3, measure4)
+```
+We must extract the actual matrix values for the plot. These are the values that will give rise to the colors. The final format must be a matrix. Such a structure has two attributes named `rownames()` and `colnames()` referring to the row and column names of the matrix. These are not part of the data itself but stored as these separate attributes. We can set these attributes using the `rownames()` and `colnames()` functions.
+
+```
+matrixData <- measureData[,2:ncol(measureData)]
+matrix <- data.matrix(matrixData)
+rownames(matrix)
+# NULL
+colnames(matrix)
+# [1] "measure1" "measure2" "measure3" "measure4"
+ 
+rownames(matrix) <- measureData$organisms
+ 
+# Using build-in heatmap
+heatmap(matrix)
+heatmap(matrix, margins = c(10,10))
+heatmap(matrix, margins = c(10,10), col=(cm.colors(5)), xlab='Measures',
+ylab='Organisms', main = 'Example heatmap')
+ 
+# install the 'gplots' package
+install.packages('gplots')
+ 
+# Activate 'gplots' functions
+library(gplots)
+heatmap.2(matrix)
+heatmap.2(matrix, margins = c(10,10))
+ 
+heatmap.2(matrix, margins = c(10,10), col=(cm.colors(5)), xlab='Measures',
+ylab='Organisms', main = 'Example heatmap')
+ 
+heatmap.2(matrix, margins = c(10,10), col=c('red', 'blue', 'green', 'orange') ,
+Colv = FALSE, dendrogram='row', xlab='Measures', ylab='Organisms',
+main = 'Example heatmap', trace="none")
+```
+
+The `trace="none"` option removes a default, which is to add a line to each column, which I find distracting. The distance of the line from the center of each color-cell is proportional to the size of the measurement.

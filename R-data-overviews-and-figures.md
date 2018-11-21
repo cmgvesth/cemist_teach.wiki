@@ -28,3 +28,16 @@ In `ggplot` land, aesthetic, or `aes` for short, means 'something you can see'. 
 
 * Run the `ggplot` example above and add the `fill` argument to the `geom_boxplot()` function call, not the `ggplot()` function. You can pick whatever color you like. You can refer to colors by name (red, blue, green) or by HEX key (if you know those by heart ;), such as '#4286f4' for a blue. Note that you have to state the color in quotes regardless. 
 * Remove the fill argument again. In the `ggplot()` function, add a fill argument within the `aes()` and set this equal to `orgname`(no quotes, this is a reference to the name of the column in the data). What does this do?
+* Try out the following commands, note how the `+` sign is used to add features to the plot.
+```
+p1 <- ggplot(data=allFSA, aes(x = length, fill = orgname)) + geom_histogram(position = "dodge")
+p2 <- ggplot(data=allFSA, aes(x = length, fill = orgname)) + geom_histogram(position = "stack")
+p3 <- ggplot(data=allFSA, aes(x = length, fill = orgname)) + geom_histogram() + facet_grid( .~ orgname)
+p4 <- ggplot(data=allFSA, aes(x = length, fill = orgname)) + geom_histogram() + facet_grid(orgname ~.)
+```
+* Create a boxplot using a facet grid
+* Other plot types include `geom_bar()`, `geom_density()`, `geom_violin()`, try them out with different `facet_grid()`. Pay attention to that some plots require both `x` and `y` parameters while others compute the `y` parameter for you, like the histogram. 
+* Create the plot which you think makes the best representation of the gene length variation across the organisms. Save this plot to a pdf. Remember to give it a meaningful name. 
+```
+ggsave(plot = p1, filename = '[filename]', device = 'pdf')
+```

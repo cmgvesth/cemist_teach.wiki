@@ -8,5 +8,7 @@ Vesth TC et. al. Nat Genet. 2018 Oct 22. doi: 10.1038/s41588-018-0246-1. PMID: 3
 * If you are not already familiar with RStudio, look through this [guide](https://cmgbiotech.wordpress.com/theory/r-studio/). 
 
 # Day 2: Metagenomics, transcriptomics, Linux and statistics
+Details, to be announced
 
 # Day 3: Amplicon sequence analysis
+Details, to be announced

@@ -42,14 +42,8 @@ Figure on phylogenetics in metagenome and table of differential expression
 ## Location: 237 in building 221
 
 ## Program
-* 09:00 - 10:00 - XX
-* 10:00 - 11:00 - XX
-* 11:00 - 12:00 - XX
-* 12:00 - 13:00 - Lunch
-* 13:00 - 14:00 - XX
-* 14:00 - 15:00 - XX
-* 15:00 - 16:00 - XX
-* 16:00 - 17:00 - XX
+* 09:00 - 17:00
+Details, to be announced
 
 # Day 3 - November 30, 2018
 Topic: [Amplicon sequence analysis](https://github.com/cmgvesth/cemist_teach/wiki/Amplicon-sequence-analysis)
@@ -67,11 +61,5 @@ Figures showing rarefaction curves, community composition, and measures of alpha
 ## Location: 237 in building 221
 
 ## Program
-* 09:00 - 10:00 - XX
-* 10:00 - 11:00 - XX
-* 11:00 - 12:00 - XX
-* 12:00 - 13:00 - Lunch
-* 13:00 - 14:00 - XX
-* 14:00 - 15:00 - XX
-* 15:00 - 16:00 - XX
-* 16:00 - 17:00 - XX
+* 09:00 - 17:00
+Details, to be announced

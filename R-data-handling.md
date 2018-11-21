@@ -14,6 +14,9 @@ sumFunction <- function(number1, number 2){
 ```
 Functions can be made at if required but R comes with a very large set of build in functions which you will be using. When a function is `build in` you can refer to it, simply by name, such as the function `length()` which returns the length of a vector. If a function is not built in it must be defined in the code, such as below or in a separate file. If the function is defined in a separate file, you must `load` the function in. This is done using the `source()` function, which takes the argument of a file path to the file which holds the function.  
 
+## Loading and viewing 
+RStudio is a graphical interphase to the R programming language. It has several graphical implementations of R coding commands such as changing the working directory and installing packages. One of the primary operations in data analysis is the interaction with files and their contents. When a file is `loaded` into R, it has to be stored in some sort of R data structure. That will usually change the data one way or another, such as specifically stating that the values of a column are numbers and not a character. It is kind of like formatting a column in Excel. The process of `loading` in R is the only way that the R language can work with the data. In contrast, RStudio allows you to `view` the content of a file without `loading` it. This can be done by using the `Files` panel and clicking a specific file. This will open the file content in a tab and view it as in any other text editor. `Viewing` the file like this does not make the file accessible to the R programming language. It is, however, a useful way of inspecting a file **before** `loading`to make sure that the file is what you expect.    
+
 # R basics
 Please have a look at the basic information on [data types and data structures](https://github.com/cmgvesth/cemist_teach/wiki/R-data-types-and-structures) in R if you are not familiar with this already.
  

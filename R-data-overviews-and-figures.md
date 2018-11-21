@@ -37,7 +37,8 @@ p4 <- ggplot(data=allFSA, aes(x = length, fill = orgname)) + geom_histogram() + 
 ```
 * Create a boxplot using a facet grid
 * Other plot types include `geom_bar()`, `geom_density()`, `geom_violin()`, try them out with different `facet_grid()`. Pay attention to that some plots require both `x` and `y` parameters while others compute the `y` parameter for you, like the histogram. 
-* Create the plot which you think makes the best representation of the gene length variation across the organisms. Save this plot to a pdf. Remember to give it a meaningful name. 
+* Is there a significant difference between protein lengths between species? 
+* Create the plot which you think makes the best representation of the protein length variation across the organisms. Save this plot to a pdf. Remember to give it a meaningful name. 
 ```
 ggsave(plot = p1, filename = '[filename]', device = 'pdf')
 ```

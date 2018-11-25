@@ -25,25 +25,34 @@ Figures and tables from practical exercises
 * 14:00 - 17:00 - [Exercise](https://github.com/cmgvesth/cemist_teach/wiki/R-data-overviews-and-figures), data overviews and figures
 
 # Day 2 - November 29, 2018
-Topic: [Metagenomics, transcriptomics, Linux and statistics](https://github.com/cmgvesth/cemist_teach/wiki/Metagenomics,-transcriptomics,-Linux-and-statistics)
+Topic: [Metagenomics and Linux-based tools](https://github.com/cmgvesth/cemist_teach/wiki/Metagenomics,-transcriptomics,-Linux-and-statistics)
 
-Responsible: Michael Lentz Strube
+Responsible: Mikael Lenz Strube
 ## Learning objectives
 * Being capable of running commands in the linux terminal
-* Preprocessing sequence data
+* Pre-processing sequence data
 * Assembling a metagenome
 * Make functional annotation and phylogeny of metagenomes
-* Mapping of mRNA to a reference genome
-* Estimating differential expression in R 
 
 ## Deliverables
-Figure on phylogenetics in metagenome and table of differential expression
+Figures on phylogenetics in two metagenomes and tables of resistance gene abundance
 
-## Location: 237 in building 221
+## Location: R8108 in building 202
 
 ## Program
-* 09:00 - 17:00
-Details, to be announced
+* 9:00	The command line, small demo – download fastqs and centrifuge DB
+* 9:20	Command line exercises
+* 9:50	Conda intro
+* 10:00	Installation of conda – [conda_install](https://github.com/cmgvesth/cemist_teach/blob/master/metagenomics/conda_install)
+* 10:30	Assembly of metagenomes
+* 11:00	Assembly exercises – [assemble_metagenomes](https://github.com/cmgvesth/cemist_teach/blob/master/metagenomics/assemble_metagenomes)
+* 12:00	Lunch
+* 13:00	Finding antibiotic resistance genes
+* 13:15	Resistance gene exercises – [find_args](https://github.com/cmgvesth/cemist_teach/blob/master/metagenomics/find_args)
+* 14:00	Phylogenetic classification
+* 14:15	Classification exercises - [build_phylogeny](https://github.com/cmgvesth/cemist_teach/blob/master/metagenomics/build_phylogeny)
+* 16:00	End
+
 
 # Day 3 - November 30, 2018
 Topic: [Amplicon sequence analysis](https://github.com/cmgvesth/cemist_teach/wiki/Amplicon-sequence-analysis)

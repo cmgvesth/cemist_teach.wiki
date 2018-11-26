@@ -107,4 +107,25 @@ pdf(file = '[FILENAME]') # open a pdf file
 heatmap.2(matrix) # write into the pdf
 dev.off() # close the pdf
 ```
+# Large scale BLAST comparisons
+In many comparative genomics studies we want to make large-scale sequence comparisons, that is, we want to know which of all the proteins/genes in one strain is found in a set of other strains or species. A common method for this is a large number of BLAST comparisons. The problem with this approach is that it is time-consuming. BLAST is sensitive, which makes it good but also slow. Other algorithms try to approach this problem and many of them are doing a good job of it. So far, most of these are only available as command-line tools, so the workshop on Linux will be of help to you. If you encounter things in your project where you need to do this type of large-scale comparative genomics please make sure to research the options. Here are a few links to useful articles on the issue. 
+* [DIAMOND – A game changer?](https://www.polarmicrobes.org/diamond-a-game-changer/)
+
+For now, you will work with some data that was created the old fashion BLAST way. The data reflects a comparison of four Aspergillus species against each other. The four genomes are available from the NCBI BLAST databases and the comparisons were set up by uploading local protein FASTA files and selecting one other genome as the search database. This creates a total of 16 BLASt comparisons, 16 tabs on your browser if you run it in paralelle.  
+
+```
+     | orgA | orgB | orgC | orgD |
+---------------------------------|
+orgA |  b1  |  b2  |  b3  |  b4  | 
+---------------------------------|
+orgB |  b5  |  b6  |  b7  |  b8  | 
+---------------------------------|
+orgC |  b9  |  b10 |  b11 |  b12 | 
+---------------------------------|
+orgD |  b13 |  b14 |  b15 |  b16 | 
+---------------------------------|
+
+```
+
+
 

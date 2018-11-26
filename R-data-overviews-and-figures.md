@@ -148,7 +148,6 @@ Create data.frame with blank observation (NA), and two columns with names. This 
 ```
 fastaEntries <- data.frame(orgname = NA, sequenceid = NA) 
 ```
-
 Now, the next part will be performed inside a `for` loop, but for the explanation, we will just look at this for one file. First, all the lines in the file are stored. FASTA files do not have columns so there are not files headers (`header = FALSE`). 
 ```
 lines <- read.csv(file = file, header = FALSE) 
@@ -158,16 +157,26 @@ Next, we want to look at the protein identifiers, so we actually only need the F
 headers <- as.data.frame( lines[  grepl(pattern = '>', lines$V1) ,  ]) 
 names(headers) <- "header"
 ```
-Now comes a tricky part. Look at one of the FASTA headers. It is simply a line of text, with an identifyer first, we need that, and then we need the organism name. Unfortunately, the organism name is somewhere in the line within sqare brackets, `[orgA]`. For some FASTA entries, there are no organism names at all. Fortunatly we just need one name for the entire file. First, we use the `gsub()` function to find the unknown string of characters between the two sqaure brackets. That is done using a technique called regular expressions and the pattern that matches our line looks like this `'>.+\\s\\[(.+)\\]'`. Do not worry too much about this, but know that regular expressions can be very useful when working with text data. As stated, some of the headers do not have organisms names and do not fit the pattern, they just come out as standard FATSA headers, so we remove that by selecting names that contain `Aspergillus`.     
+Now comes a tricky part. Look at one of the FASTA headers. It is simply a line of text, with an identifier first, we need that, and then we need the organism name. Unfortunately, the organism name is somewhere in the line within square brackets, `[orgA]`. For some FASTA entries, there are no organism names at all. Fortunately we just need one name for the entire file. First, we use the `gsub()` function to find the unknown string of characters between the two square brackets. That is done using a technique called regular expressions and the pattern that matches our line looks like this `'>.+\\s\\[(.+)\\]'`. Do not worry too much about this, but know that regular expressions can be very useful when working with text data. As stated, some of the headers do not have organisms names and do not fit the pattern, they just come out as standard FATSA headers, so we remove that by selecting names that contain `Aspergillus`. We store it all in a column we call `orgname`.      
 ```
 headers$orgname <- gsub(pattern = '>.+\\s\\[(.+)\\]', replacement = '\\1', x = headers$header)   
 headers$orgname <- unique( headers$orgname[ grepl(pattern = 'Aspergillus', x = headers$orgname)] )
 ```
-
-
-Unfortunately there are no headers (`header = FALSE`), so the data frame gets useless column names
-
-Putting it all together it looks like this
+We get the sequence identifiers in a similar manner and store them in another column, `sequenceid`. 
+```
+headers$sequenceid <- gsub(pattern = '>(\\S+)\\s.+', replacement = '\\1', x = headers$header) 
+```
+We then add the data from the FASTA headers of one file to the `fastaEntries` where we will end up having all the headers from all four files together. 
+```
+fastaEntries <- rbind(fastaEntries, headers[, c('sequenceid','orgname' )] )
+```
+Finally, we remove the empty record we created when we first made `fastaEntries`, use the `unique()` function to check that all our 4 organisms are in the dataframe and count the number of proteins for each organism and store it in a new dataframe `fastaEntries_count`. 
+```
+fastaEntries <- fastaEntries[!is.na(fastaEntries$orgname), ] # remove the blank observation
+unique(fastaEntries$orgname)
+fastaEntries_count <- aggregate(formula = sequenceid~orgname, data = fastaEntries, FUN = length )
+```
+Putting it all together it looks like this. Spend a bit of time checking all the dataframes. 
 ```
 fastafiles <- list.files(pattern = 'faa')
 fastaEntries <- data.frame(orgname = NA, sequenceid = NA) 
@@ -179,9 +188,8 @@ for (file in fastafiles) {
   names(headers) <- "header"
 
   headers$orgname <- gsub(pattern = '>.+\\s\\[(.+)\\]', replacement = '\\1', x = headers$header)   
-  unique_names <- unique( headers[ !grepl(pattern = '>', x = headers$orgname), ]$orgname ) 
-  headers$orgname <- unique_names[ grepl(pattern = 'Aspergillus', x = unique_names)] 
-    
+  headers$orgname <- unique( headers$orgname[ grepl(pattern = 'Aspergillus', x = headers$orgname)] )
+
   headers$sequenceid <- gsub(pattern = '>(\\S+)\\s.+', replacement = '\\1', x = headers$header) 
 
   fastaEntries <- rbind(fastaEntries, headers[, c('sequenceid','orgname' )] )
@@ -191,8 +199,9 @@ for (file in fastafiles) {
 fastaEntries <- fastaEntries[!is.na(fastaEntries$orgname), ] # remove the blank observation
 unique(fastaEntries$orgname)
 fastaEntries_count <- aggregate(formula = sequenceid~orgname, data = fastaEntries, FUN = length )
-
 ```
+
+Unfortunately there are no headers (`header = FALSE`), so the data frame gets useless column names
 
 
 

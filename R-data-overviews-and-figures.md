@@ -111,7 +111,7 @@ dev.off() # close the pdf
 In many comparative genomics studies we want to make large-scale sequence comparisons, that is, we want to know which of all the proteins/genes in one strain is found in a set of other strains or species. A common method for this is a large number of BLAST comparisons. The problem with this approach is that it is time-consuming. BLAST is sensitive, which makes it good but also slow. Other algorithms try to approach this problem and many of them are doing a good job of it. So far, most of these are only available as command-line tools, so the workshop on Linux will be of help to you. If you encounter things in your project where you need to do this type of large-scale comparative genomics please make sure to research the options. Here are a few links to useful articles on the issue. 
 * [DIAMOND – A game changer?](https://www.polarmicrobes.org/diamond-a-game-changer/)
 
-For now, you will work with some data that was created the old fashion BLAST way. The data reflects a comparison of four Aspergillus species against each other. The four genomes are available from the NCBI BLAST databases and the comparisons were set up by uploading local protein FASTA files and selecting one other genome as the search database. This creates a total of 16 BLASt comparisons, 16 tabs on your browser if you run it in parallel. In the table below, the organisms are labeled as `orgA` and so forth, while each blast comparison is illustrated by a `b1` notation. Each `bx` represents a BLAST comparison of all the proteins in `orgA` to all the proteins in `orgB` and is a single data file downloaded from the BLAST result page (Table(csv) format).    
+For now, you will work with some data that was created the old fashion BLAST way. The data reflects a comparison of four Aspergillus species against each other. The four genomes are available from the NCBI BLAST databases and the comparisons were set up by uploading local protein FASTA files (that were originally downloaded from GenBank) and selecting one other genome as the search database. This creates a total of 16 BLASt comparisons, 16 tabs on your browser if you run it in parallel. In the table below, the organisms are labeled as `orgA` and so forth, while each blast comparison is illustrated by a `b1` notation. Each `bx` represents a BLAST comparison of all the proteins in `orgA` to all the proteins in `orgB` and is a single data file downloaded from the BLAST result page (Table(csv) format). It is not useful to look at this type of analysis in the BLAST online viewer, as it creates a page for each comparison (each protein) which in this case is around 12.000 pages!     
 
 ```
 ---------------------------------|
@@ -125,6 +125,55 @@ orgC |  b9  |  b10 |  b11 |  b12 |
 ---------------------------------|
 orgD |  b13 |  b14 |  b15 |  b16 | 
 ---------------------------------|
+```
+The 16 BLAST files have already been created (each took between 40 minutes - 1,5 hours to run on a browser) and you can download them as a compressed ZIP archive, [here]. 
+* Download and unzip the file. That should make a folder with 16 BLAST output files and four protein FASTA files.  
+* Move the folder to the directory you have been using as your working directory in R. 
+* Set your working directory to be the unpacked folder with all the 16 + 4 files. 
+* Look at the file names, do that have something in common we could use to select all those files? 
+* Do not get scared at the next bunch of code :) This example is supposed to illustrate some of the difficulties you face working with data and what sort of things you can do to deal with it.
+* Okay, so you should have a folder with the 16 BLAST output files and your R code with the correct working directory.
+
+The goal here is to make a heatmap matrix plot showing how many percent of the proteins in `orgA` have a match in `orgB`. To calculate this we need to count the number of proteins in the FASTA files. We also need to read in the BLAST tables.
+* Open one of the BLAST files and look at it. Is there anywhere in the file or the file name where you can see which organism the protein match comes from? Unfortunately no, so that is annoying. We will fix this by comparing the protein identifiers in the BLAST output to that of the FASTA file and getting the organism name from there. 
+* You will use a number of different functions and you are not expected to understand the details, but you are expected to see why you need to perform the action :)
+* First we will go through each function and there will be an explanation, then the whole thing gets put together in a large `for` loop which you will copy, paste and run. Remember to run all code from the R file and not the `Console`.
+* A `for` loop performs a specific action for each element stated inside the `()`. The actions performed are enclosed by `{}` curly brackets. 
+
+* Use `list.files` to get all the FASTA files from the working directory. There were four files in the ZIP archive, how many files are in `fastafiles`?
+```
+fastafiles <- list.files(pattern = 'faa')
+```
+* Create data.frame with blank observation (NA), and two columns with names. This dataframe will be used as a template for adding new rows from each FASTA file. 
+```
+fastaEntries <- data.frame(orgname = NA, sequenceid = NA) 
+```
+* Now, the next part will be performed inside a `for` loop, but for the explanation we will just look at this for one file. 
+Putting it all together it looks like this
+```
+fastafiles <- list.files(pattern = 'faa')
+fastaEntries <- data.frame(orgname = NA, sequenceid = NA) 
+
+for (file in fastafiles) {
+  lines <- read.csv(file = file, header = FALSE) 
+
+  headers <- as.data.frame( lines[  grepl(pattern = '>', lines$V1) ,  ]) 
+  names(headers) <- "header"
+
+  headers$orgname <- gsub(pattern = '>.+\\s\\[(.+)\\]', replacement = '\\1', x = headers$header)   
+  unique_names <- unique( headers[ !grepl(pattern = '>', x = headers$orgname), ]$orgname ) 
+  headers$orgname <- unique_names[ grepl(pattern = 'Aspergillus', x = unique_names)] 
+    
+  headers$sequenceid <- gsub(pattern = '>(\\S+)\\s.+', replacement = '\\1', x = headers$header) 
+
+  fastaEntries <- rbind(fastaEntries, headers[, c('sequenceid','orgname' )] )
+}
+
+
+fastaEntries <- fastaEntries[!is.na(fastaEntries$orgname), ] # remove the blank observation
+unique(fastaEntries$orgname)
+fastaEntries_count <- aggregate(formula = sequenceid~orgname, data = fastaEntries, FUN = length )
+
 ```
 
 

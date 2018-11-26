@@ -240,3 +240,7 @@ rownames(tt_matrix) <- tt_wide$qorg
 
 heatmap.2(tt_matrix, margins = c(10,10), trace = NULL, col = c('orange', 'red', 'blue'), na.color = 'black')
 ```
+* What is the scale in this plot? 
+* Why are the numbers in this matrix not symetrical? 
+
+# Well done :) Thats all folks! 

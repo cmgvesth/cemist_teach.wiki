@@ -144,11 +144,29 @@ The goal here is to make a heatmap matrix plot showing how many percent of the p
 ```
 fastafiles <- list.files(pattern = 'faa')
 ```
-* Create data.frame with blank observation (NA), and two columns with names. This dataframe will be used as a template for adding new rows from each FASTA file. 
+Create data.frame with blank observation (NA), and two columns with names. This dataframe will be used as a template for adding new rows from each FASTA file. 
 ```
 fastaEntries <- data.frame(orgname = NA, sequenceid = NA) 
 ```
-* Now, the next part will be performed inside a `for` loop, but for the explanation we will just look at this for one file. 
+
+Now, the next part will be performed inside a `for` loop, but for the explanation, we will just look at this for one file. First, all the lines in the file are stored. FASTA files do not have columns so there are not files headers (`header = FALSE`). 
+```
+lines <- read.csv(file = file, header = FALSE) 
+```
+Next, we want to look at the protein identifiers, so we actually only need the FASTA headers and not the sequences. So we fish those out using the `grep()` function. The column name `V1` is what R calls the columns when no column names are given. The pattern is the FASTA header indicator `>`. To make life easier, we rename the column to `header` using the `names()` function. 
+```
+headers <- as.data.frame( lines[  grepl(pattern = '>', lines$V1) ,  ]) 
+names(headers) <- "header"
+```
+Now comes a tricky part. Look at one of the FASTA headers. It is simply a line of text, with an identifyer first, we need that, and then we need the organism name. Unfortunately, the organism name is somewhere in the line within sqare brackets, `[orgA]`. For some FASTA entries, there are no organism names at all. Fortunatly we just need one name for the entire file. First, we use the `gsub()` function to find the unknown string of characters between the two sqaure brackets. That is done using a technique called regular expressions and the pattern that matches our line looks like this `'>.+\\s\\[(.+)\\]'`. Do not worry too much about this, but know that regular expressions can be very useful when working with text data. As stated, some of the headers do not have organisms names and do not fit the pattern, they just come out as standard FATSA headers, so we remove that by selecting names that contain `Aspergillus`.     
+```
+headers$orgname <- gsub(pattern = '>.+\\s\\[(.+)\\]', replacement = '\\1', x = headers$header)   
+headers$orgname <- unique( headers$orgname[ grepl(pattern = 'Aspergillus', x = headers$orgname)] )
+```
+
+
+Unfortunately there are no headers (`header = FALSE`), so the data frame gets useless column names
+
 Putting it all together it looks like this
 ```
 fastafiles <- list.files(pattern = 'faa')

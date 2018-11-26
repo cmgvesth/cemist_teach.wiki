@@ -45,7 +45,6 @@ ggsave(plot = p1, filename = '[filename]', device = 'pdf')
 ```
 
 # Heatmaps
-
 Heatmaps were widely used in the analysis of gene expression and were made in white to red colors resembling fire, hence the name. Heatmaps are basically a matrix of data where the color intensity of the individual cells corresponds to a value.
 The most common function for making heatmaps are the built-in heatmap and heatmap.2 which is part of the `gplots` package. The `heatmap.2` offers more control of the plot like `ggplot` does for other types of plot. Although it is possible to make heatmaps in `ggplot` it is not straightforward and I would advise using `heatmap.2`. For now, we will use the `heatmap.2()` function.
 
@@ -72,7 +71,6 @@ colnames(matrix)
  
 rownames(matrix) <- measureData$organisms
 ```
- 
 Using build-in heatmap
 ```
 heatmap(matrix)
@@ -92,7 +90,6 @@ heatmap.2(matrix, margins = c(10,10), col=c('red', 'blue', 'green', 'orange') ,
 Colv = FALSE, dendrogram='row', xlab='Measures', ylab='Organisms',
 main = 'Example heatmap', trace="none")
 ```
-
 The `trace="none"` option removes a default, which is to add a line to each column, which I find distracting. The distance of the line from the center of each color-cell is proportional to the size of the measurement.
 
 ## Protein count summary
@@ -107,9 +104,8 @@ pdf(file = '[FILENAME]') # open a pdf file
 heatmap.2(matrix) # write into the pdf
 dev.off() # close the pdf
 ```
-# Large scale BLAST comparisons
-In many comparative genomics studies we want to make large-scale sequence comparisons, that is, we want to know which of all the proteins/genes in one strain is found in a set of other strains or species. A common method for this is a large number of BLAST comparisons. The problem with this approach is that it is time-consuming. BLAST is sensitive, which makes it good but also slow. Other algorithms try to approach this problem and many of them are doing a good job of it. So far, most of these are only available as command-line tools, so the workshop on Linux will be of help to you. If you encounter things in your project where you need to do this type of large-scale comparative genomics please make sure to research the options. Here are a few links to useful articles on the issue. 
-* [DIAMOND – A game changer?](https://www.polarmicrobes.org/diamond-a-game-changer/)
+# Large-scale BLAST comparisons
+In many comparative genomics studies we want to make large-scale sequence comparisons, that is, we want to know which of all the proteins/genes in one strain is found in a set of other strains or species. A common method for this is a large number of BLAST comparisons. The problem with this approach is that it is time-consuming. BLAST is sensitive, which makes it good but also slow. Other algorithms try to approach this problem and many of them are doing a good job of it. So far, most of these are only available as command-line tools, so the workshop on Linux will be of help to you. If you encounter things in your project where you need to do this type of large-scale comparative genomics please make sure to research the options. Here is a link to a useful article on the issue, [DIAMOND – A game changer?](https://www.polarmicrobes.org/diamond-a-game-changer/).
 
 For now, you will work with some data that was created the old fashion BLAST way. The data reflects a comparison of four Aspergillus species against each other. The four genomes are available from the NCBI BLAST databases and the comparisons were set up by uploading local protein FASTA files (that were originally downloaded from GenBank) and selecting one other genome as the search database. This creates a total of 16 BLASt comparisons, 16 tabs on your browser if you run it in parallel. In the table below, the organisms are labeled as `orgA` and so forth, while each blast comparison is illustrated by a `b1` notation. Each `bx` represents a BLAST comparison of all the proteins in `orgA` to all the proteins in `orgB` and is a single data file downloaded from the BLAST result page (Table(csv) format). It is not useful to look at this type of analysis in the BLAST online viewer, as it creates a page for each comparison (each protein) which in this case is around 12.000 pages!     
 
@@ -140,7 +136,7 @@ The goal here is to make a heatmap matrix plot showing how many percent of the p
 * First we will go through each function and there will be an explanation, then the whole thing gets put together in a large `for` loop which you will copy, paste and run. Remember to run all code from the R file and not the `Console`.
 * A `for` loop performs a specific action for each element stated inside the `()`. The actions performed are enclosed by `{}` curly brackets. 
 
-* Use `list.files` to get all the FASTA files from the working directory. There were four files in the ZIP archive, how many files are in `fastafiles`?
+Use `list.files` to get all the FASTA files from the working directory. There were four files in the ZIP archive, how many files are in `fastafiles`?
 ```
 fastafiles <- list.files(pattern = 'faa')
 ```

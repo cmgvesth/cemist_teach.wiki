@@ -197,7 +197,30 @@ unique(fastaEntries$orgname)
 fastaEntries_count <- aggregate(formula = sequenceid~orgname, data = fastaEntries, FUN = length )
 ```
 
-Unfortunately there are no headers (`header = FALSE`), so the data frame gets useless column names
+Now, we will do something very similar in processing the BLAST files. Unfortunately, there are no headers (`header = FALSE`), so the data frame gets useless column names, so we have to set them using the `names()` function and BLAST documentation to know what the columns mean. We also have to fecth the organisms names from the above FASTA records using an `%in%` notation, and limit the data to make it more managable by only selecting columns we need. 
+```
+blastfiles <- list.files(pattern = 'csv')
+blastEntries <- data.frame(qorg = NA, qacc = NA, sorg = NA, sacc = NA, percent_id = NA, alignment_length = NA)
 
+for (file in blastfiles) {
+  print(file)
+  blastfile <- read.csv(file = paste0('blast/', file), header = FALSE) 
+  names(blastfile) <- c("query_accver" , "subject_accver" , "percent_identity" , "alignment_length" , 
+                        "mismatches" , "gap_opens" , "q_start" , "q_end" , "s_start" , "s_end" , 
+                        "evalue" , "bit_score" , "percent_positives")
+  # Get organsism names from AFSTA records
+  blastfile$subjectOrg <- unique( fastaEntries[fastaEntries$sequenceid %in% blastfile$subject_accver,]$orgname )   
+  blastfile$queryOrg <- unique( fastaEntries[fastaEntries$sequenceid %in% blastfile$query_accver,]$orgname )
 
+  # Select columns 
+  blasthits <- blastfile[, c('queryOrg','query_accver', 'subjectOrg','subject_accver', 'percent_identity', 'alignment_length' ) ]
+  names(blasthits) <- c("qorg","qacc","sorg","sacc","percent_id","alignment_length")
+  
+  blastEntries <- rbind(blastEntries, blasthits)
+}
 
+blastEntries <- blastEntries[!is.na(blastEntries$qorg), ] # remove the blank observation
+unique(blastEntries$qorg)
+unique(blastEntries$sorg)
+unique(paste(blastEntries$sorg, blastEntries$qorg))
+```

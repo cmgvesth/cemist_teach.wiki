@@ -204,7 +204,7 @@ blastEntries <- data.frame(qorg = NA, qacc = NA, sorg = NA, sacc = NA, percent_i
 
 for (file in blastfiles) {
   print(file)
-  blastfile <- read.csv(file = paste0('blast/', file), header = FALSE) 
+  blastfile <- read.csv(file = file, header = FALSE) 
   names(blastfile) <- c("query_accver" , "subject_accver" , "percent_identity" , "alignment_length" , 
                         "mismatches" , "gap_opens" , "q_start" , "q_end" , "s_start" , "s_end" , 
                         "evalue" , "bit_score" , "percent_positives")

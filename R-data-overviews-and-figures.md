@@ -1,7 +1,7 @@
 # Protein sequence lengths
 
 * Download and decompress thie ZIP archive containing four different protein FASTA files, read them into four different objects, like the illustrative example below. You should change the `orgA` names to something that reflects the name of the file. 
- * 
+ * [Protein FASTA files](https://github.com/cmgvesth/cemist_teach/blob/master/comparative_genomics/proteinFASTA.zip)
 
 ```
 source('cmg_read_fasta.R')
@@ -119,7 +119,7 @@ orgC |  b9  |  b10 |  b11 |  b12 |
 orgD |  b13 |  b14 |  b15 |  b16 | 
 ---------------------------------|
 ```
-The 16 BLAST files have already been created (each took between 40 minutes - 1,5 hours to run on a browser) and you can download them as a compressed ZIP archive, [here]. 
+The 16 BLAST files have already been created (each took between 40 minutes - 1,5 hours to run on a browser) and you can download them as a compressed [ZIP archive](https://github.com/cmgvesth/cemist_teach/blob/master/comparative_genomics/blast.zip). 
 * Download and unzip the file. That should make a folder with 16 BLAST output files and four protein FASTA files.  
 * Move the folder to the directory you have been using as your working directory in R. 
 * Set your working directory to be the unpacked folder with all the 16 + 4 files. 
@@ -127,7 +127,7 @@ The 16 BLAST files have already been created (each took between 40 minutes - 1,5
 * Do not get scared at the next bunch of code :) This example is supposed to illustrate some of the difficulties you face working with data and what sort of things you can do to deal with it.
 * Okay, so you should have a folder with the 16 BLAST output files and your R code with the correct working directory.
 
-The goal here is to make a heatmap matrix plot showing how many percent of the proteins in `orgA` have a match in `orgB`. To calculate this we need to count the number of proteins in the FASTA files. We also need to read in the BLAST tables.
+The goal here is to make a heat map matrix plot showing how many percent of the proteins in `orgA` have a match in `orgB`. To calculate this we need to count the number of proteins in the FASTA files. We also need to read in the BLAST tables.
 * Open one of the BLAST files and look at it. Is there anywhere in the file or the file name where you can see which organism the protein match comes from? Unfortunately no, so that is annoying. We will fix this by comparing the protein identifiers in the BLAST output to that of the FASTA file and getting the organism name from there. 
 * You will use a number of different functions and you are not expected to understand the details, but you are expected to see why you need to perform the action :)
 * First we will go through each function and there will be an explanation, then the whole thing gets put together in a large `for` loop which you will copy, paste and run. Remember to run all code from the R file and not the `Console`.

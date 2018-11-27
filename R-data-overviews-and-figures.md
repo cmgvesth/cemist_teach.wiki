@@ -240,10 +240,14 @@ tt_matrix <- as.matrix( tt_wide[, 2:length(names(tt_wide))] )
 colnames(tt_matrix) <- names(tt_wide[, 2:length(names(tt_wide))])
 rownames(tt_matrix) <- tt_wide$qorg
 
-heatmap.2(tt_matrix, margins = c(10,10), trace = NULL, col = c('orange', 'red', 'blue'), na.color = 'black')
+heatmap.2(tt_matrix, margins = c(10,10), trace = NULL, na.color = 'black')
+heatmap.2(tt_matrix, margins = c(10,10), trace = NULL, na.color = 'black', col = c('orange', 'red', 'blue'))
+heatmap.2(tt_matrix, margins = c(10,10), trace = NULL, na.color = 'black', breaks = c(80,90,95,100))
 ```
 
-* What is the scale in this plot? 
-* Why are the numbers in this matrix not symetrical? 
+* What does the `na.color = 'black'` do? 
+* The `col = c('orange', 'red', 'blue')` sets a color range, but what does it also do? 
+* What does the `breaks = c(80,90,95,100)` do? What influence does it have on the colors? 
+* Why are the numbers in this matrix not symmetrical? 
 
 # Well done :) That's all folks! 

@@ -221,9 +221,14 @@ unique(blastEntries$qorg)
 unique(blastEntries$sorg)
 unique(paste(blastEntries$sorg, blastEntries$qorg))
 ```
-Last but not least, we count how many hits are between organsism and make it a percentage by using the total number of proteins from the protein records. 
+Last but not least, we count how many hits are between organsism and make it a percentage by using the total number of proteins from the protein records. We use the `length()` and the `unique()` functions to count this. Why do we need both (hint, look at the BLAST file)? 
 
 ```
+# Alternative aggregate() versions
+tt_long <- aggregate(formula = sacc~qorg+sorg, data = blastEntries, FUN = length)
+tt_long <- aggregate(formula = qacc~qorg+sorg, data = blastEntries, FUN = length)
+
+# aggregate() usiing lenth() and unique()
 tt_long <- aggregate(formula = qacc~qorg+sorg, data = blastEntries, FUN = function(x) length(unique(x)))
 tt_long <- merge(x = tt_long, y = fastaEntries_count, by.x = 'qorg', by.y = 'orgname') 
 tt_long$percent_qcc <- tt_long$qacc/tt_long$sequenceid*100
@@ -237,7 +242,8 @@ rownames(tt_matrix) <- tt_wide$qorg
 
 heatmap.2(tt_matrix, margins = c(10,10), trace = NULL, col = c('orange', 'red', 'blue'), na.color = 'black')
 ```
+
 * What is the scale in this plot? 
 * Why are the numbers in this matrix not symetrical? 
 
-# Well done :) Thats all folks! 
+# Well done :) That's all folks! 

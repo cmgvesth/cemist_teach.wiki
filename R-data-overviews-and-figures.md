@@ -1,6 +1,6 @@
 # Protein sequence lengths
 
-* Download these four different FASTA files, read them into four different objects, like the illustrative example below.
+* Download these four different FASTA files, read them into four different objects, like the illustrative example below. You should change the `orgA` names to something that reflects the name of the file. 
  * [Aspamb1_GeneCatalog_proteins_20160910.aa.fasta](https://raw.githubusercontent.com/cmgvesth/cemist_teach/master/comparative_genomics/Aspamb1_GeneCatalog_proteins_20160910.aa.fasta)
  * [Aspalli1_GeneCatalog_proteins_20161018.aa.fasta](https://raw.githubusercontent.com/cmgvesth/cemist_teach/master/comparative_genomics/Aspalli1_GeneCatalog_proteins_20161018.aa.fasta)
  * [Aspall1_GeneCatalog_proteins_20160910.aa.fasta](https://raw.githubusercontent.com/cmgvesth/cemist_teach/master/comparative_genomics/Aspall1_GeneCatalog_proteins_20160910.aa.fasta)

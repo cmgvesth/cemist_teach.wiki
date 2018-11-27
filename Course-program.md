@@ -70,9 +70,9 @@ Figures showing rarefaction curves, community composition, and measures of alpha
 ## Location: 237 in building 221
 
 ## Program
-* 09:00 - 10:00 - Lecture, sequencing of amplicons; central concepts, pipelines, and cleaning of data in mothur
-* 10:00 - 12:00 - [Exercise](), Assembly and de-noising (mothur)
+* 09:00 - 09:30 - Lecture, sequencing of amplicons; central concepts, pipelines, and cleaning of data in mothur
+* 09:30 - 12:00 - [Exercise](), Assembly and de-noising (mothur)
 * 12:00 - 13:00 - Lunch
-* 13:00 - 14:00 - Lecture, community composition and diversity measures 
+* 13:00 - 13:30 - Lecture, community composition and diversity measures 
 * 14:00 - 16:00 - [Exercise](), OTU tables, taxonomy, and diversity (mothur, R)
 * 16:00 - 17:00 - Beers/sodas and snacks

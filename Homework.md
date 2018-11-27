@@ -16,4 +16,4 @@ Vesth TC et. al. Nat Genet. 2018 Oct 22. doi: 10.1038/s41588-018-0246-1. PMID: 3
 * Make sure you have at least 10gb of extra space, preferably more.
 
 # Day 3: Amplicon sequence analysis
-* Create a local working directory on your labtop and copy the files from [here](https://files.dtu.dk/u/v8lNKldJTS6tyU0q/CeMiSt_amplicon?l). If you use MAC there is a version of mothur available [here](https://github.com/mothur/mothur/releases/tag/v1.35.0)
+* Create a local working directory on your labtop and copy the files from [here](https://files.dtu.dk/u/xvB9iS5wfYzU8H2J/CeMiSt_amplicon?l). If you use MAC there is a version of mothur available [here](https://github.com/mothur/mothur/releases/tag/v1.35.0)

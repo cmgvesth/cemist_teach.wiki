@@ -1,8 +1,6 @@
 # Protein sequence lengths
 
-* Download and decompress thie ZIP archive containing four different protein FASTA files, read them into four different objects, like the illustrative example below. You should change the `orgA` names to something that reflects the name of the file. 
- * [Protein FASTA files](https://github.com/cmgvesth/cemist_teach/blob/master/comparative_genomics/proteinFASTA.zip)
-
+* Download and decompress this [Zip archive](https://github.com/cmgvesth/cemist_teach/blob/master/comparative_genomics/proteinFASTA.zip) containing four different protein FASTA files, read them into four different objects, like the illustrative example below. You should change the `orgA` names to something that reflects the name of the file. 
 ```
 source('cmg_read_fasta.R')
 
@@ -41,9 +39,9 @@ p4 <- ggplot(data=allFSA, aes(x = length, fill = orgname)) + geom_histogram() + 
 ggsave(plot = p1, filename = '[filename]', device = 'pdf')
 ```
 
-# Heatmaps
+# Heat maps
 Heatmaps were widely used in the analysis of gene expression and were made in white to red colors resembling fire, hence the name. Heatmaps are basically a matrix of data where the color intensity of the individual cells corresponds to a value.
-The most common function for making heatmaps are the built-in heatmap and heatmap.2 which is part of the `gplots` package. The `heatmap.2` offers more control of the plot like `ggplot` does for other types of plot. Although it is possible to make heatmaps in `ggplot` it is not straightforward and I would advise using `heatmap.2`. For now, we will use the `heatmap.2()` function.
+The most common function for making heatmaps are the built-in heatmap and `heatmap.2()` which is part of the `gplots` package. The `heatmap.2()` offers more control of the plot like `ggplot` does for other types of plot. Although it is possible to make heat maps in `ggplot` it is not straightforward and I would advise using `heatmap.2`. For now, we will use the `heatmap.2()` function.
 
 ```
 install.packages('gplots')
@@ -87,14 +85,14 @@ heatmap.2(matrix, margins = c(10,10), col=c('red', 'blue', 'green', 'orange') ,
 Colv = FALSE, dendrogram='row', xlab='Measures', ylab='Organisms',
 main = 'Example heatmap', trace="none")
 ```
-The `trace="none"` option removes a default, which is to add a line to each column, which I find distracting. The distance of the line from the center of each color-cell is proportional to the size of the measurement.
+The `trace="none"` option removes a default, which is to add a line to each column, which I find distracting but can be useful in some cases. The distance of the line from the center of each color-cell is proportional to the size of the measurement.
 
 ## Protein count summary
 * Use `aggregate()` to make a summary table for the protein lengths like shown below. What values are calculated?
 ```
 pcount <- aggregate(allFSA$length, by = list(allFSA$orgname), FUN=summary)
 ```
-* Use the `pcount` dataframe to create a heatmap with one axis being the organisms and the other the protein length summary values from `pcount`. Adjust `rownames()`, `colnames()`, `margins` and other relevant parameters. 
+* Use the `pcount` dataframe to create a heat map with one axis being the organisms and the other the protein length summary values from `pcount`. Adjust `rownames()`, `colnames()`, `margins` and other relevant parameters. 
 * This is not a `ggplot()` and can not be saved using `ggsave()`. Other plots can be saved as follows:
 ```
 pdf(file = '[FILENAME]') # open a pdf file
@@ -137,7 +135,7 @@ Use `list.files` to get all the FASTA files from the working directory. There we
 ```
 fastafiles <- list.files(pattern = 'faa')
 ```
-Create data.frame with blank observation (NA), and two columns with names. This dataframe will be used as a template for adding new rows from each FASTA file. 
+Create data.frame with blank observation (NA), and two columns with names. This data frame will be used as a template for adding new rows from each FASTA file. 
 ```
 fastaEntries <- data.frame(orgname = NA, sequenceid = NA) 
 ```
@@ -150,7 +148,7 @@ Next, we want to look at the protein identifiers, so we actually only need the F
 headers <- as.data.frame( lines[  grepl(pattern = '>', lines$V1) ,  ]) 
 names(headers) <- "header"
 ```
-Now comes a tricky part. Look at one of the FASTA headers. It is simply a line of text, with an identifier first, we need that, and then we need the organism name. Unfortunately, the organism name is somewhere in the line within square brackets, `[orgA]`. For some FASTA entries, there are no organism names at all. Fortunately we just need one name for the entire file. First, we use the `gsub()` function to find the unknown string of characters between the two square brackets. That is done using a technique called regular expressions and the pattern that matches our line looks like this `'>.+\\s\\[(.+)\\]'`. Do not worry too much about this, but know that regular expressions can be very useful when working with text data. As stated, some of the headers do not have organisms names and do not fit the pattern, they just come out as standard FATSA headers, so we remove that by selecting names that contain `Aspergillus`. We store it all in a column we call `orgname`.      
+Now comes a tricky part. Look at one of the FASTA headers. It is simply a line of text, with an identifier first, we need that, and then we need the organism name. Unfortunately, the organism name is somewhere in the line within square brackets, `[orgA]`. For some FASTA entries, there are no organism names at all. Fortunately, we just need one name for the entire file. First, we use the `gsub()` function to find the unknown string of characters between the two square brackets. That is done using a technique called regular expressions and the pattern that matches our line looks like this `'>.+\\s\\[(.+)\\]'`. Do not worry too much about this, but know that regular expressions can be very useful when working with text data. As stated, some of the headers do not have organisms names and do not fit the pattern, they just come out as standard FATSA headers, so we remove that by selecting names that contain `Aspergillus`. We store it all in a column we call `orgname`.      
 ```
 headers$orgname <- gsub(pattern = '>.+\\s\\[(.+)\\]', replacement = '\\1', x = headers$header)   
 headers$orgname <- unique( headers$orgname[ grepl(pattern = 'Aspergillus', x = headers$orgname)] )
@@ -163,13 +161,13 @@ We then add the data from the FASTA headers of one file to the `fastaEntries` wh
 ```
 fastaEntries <- rbind(fastaEntries, headers[, c('sequenceid','orgname' )] )
 ```
-Finally, we remove the empty record we created when we first made `fastaEntries`, use the `unique()` function to check that all our 4 organisms are in the dataframe and count the number of proteins for each organism and store it in a new dataframe `fastaEntries_count`. 
+Finally, we remove the empty record we created when we first made `fastaEntries`, use the `unique()` function to check that all our 4 organisms are in the data frame and count the number of proteins for each organism and store it in a new data frame `fastaEntries_count`. 
 ```
 fastaEntries <- fastaEntries[!is.na(fastaEntries$orgname), ] # remove the blank observation
 unique(fastaEntries$orgname)
 fastaEntries_count <- aggregate(formula = sequenceid~orgname, data = fastaEntries, FUN = length )
 ```
-Putting it all together it looks like this. Spend a bit of time checking all the dataframes. 
+Putting it all together it looks like this. Spend a bit of time checking all the data frames. 
 ```
 fastafiles <- list.files(pattern = 'faa')
 fastaEntries <- data.frame(orgname = NA, sequenceid = NA) 
@@ -194,7 +192,7 @@ unique(fastaEntries$orgname)
 fastaEntries_count <- aggregate(formula = sequenceid~orgname, data = fastaEntries, FUN = length )
 ```
 
-Now, we will do something very similar in processing the BLAST files. Unfortunately, there are no headers (`header = FALSE`), so the data frame gets useless column names, so we have to set them using the `names()` function and BLAST documentation to know what the columns mean. We also have to fecth the organisms names from the above FASTA records using an `%in%` notation, and limit the data to make it more managable by only selecting columns we need. 
+Now, we will do something very similar in processing the BLAST files. Unfortunately, there are no headers (`header = FALSE`), so the data frame gets useless column names, so we have to set them using the `names()` function and BLAST documentation to know what the columns mean. We also have to fetch the organisms names from the above FASTA records using a `%in%` notation and limit the data to make it more manageable by only selecting columns we need. 
 ```
 blastfiles <- list.files(pattern = 'csv')
 blastEntries <- data.frame(qorg = NA, qacc = NA, sorg = NA, sacc = NA, percent_id = NA, alignment_length = NA)
@@ -250,4 +248,5 @@ heatmap.2(tt_matrix, margins = c(10,10), trace = NULL, na.color = 'black', break
 * What does the `breaks = c(80,90,95,100)` do? What influence does it have on the colors? 
 * Why are the numbers in this matrix not symmetrical? 
 
-# Well done :) That's all folks! 
+# Well done :) 
+![Well done](https://github.com/cmgvesth/cemist_teach/blob/master/comparative_genomics/That-s-All-Folks-the-looney-tunes-show-38740983-1600-900.jpg)

@@ -100,7 +100,7 @@ heatmap.2(matrix) # write into the pdf
 dev.off() # close the pdf
 ```
 
-## Send this plot to the teacher
+### Send this plot to the teacher along with four lines of text describing the figure and how it could be used.
 
 # Large-scale BLAST comparisons
 In many comparative genomics studies we want to make large-scale sequence comparisons, that is, we want to know which of all the proteins/genes in one strain is found in a set of other strains or species. A common method for this is a large number of BLAST comparisons. The problem with this approach is that it is time-consuming. BLAST is sensitive, which makes it good but also slow. Other algorithms try to approach this problem and many of them are doing a good job of it. So far, most of these are only available as command-line tools, so the workshop on Linux will be of help to you. If you encounter things in your project where you need to do this type of large-scale comparative genomics please make sure to research the options. Here is a link to a useful article on the issue, [DIAMOND – A game changer?](https://www.polarmicrobes.org/diamond-a-game-changer/).
@@ -251,7 +251,7 @@ heatmap.2(tt_matrix, margins = c(10,10), trace = NULL, na.color = 'black', break
 * What does the `breaks = c(80,90,95,100)` do? What influence does it have on the colors? 
 * Why are the numbers in this matrix not symmetrical? 
 
-## Send the plot you think is the best to the teacher
+## Send the plot you think is the best to the teacher along with four lines of text describing the figure and how it could be used.
 
 # Well done :) 
 ![Well done](https://github.com/cmgvesth/cemist_teach/blob/master/comparative_genomics/That-s-All-Folks-the-looney-tunes-show-38740983-1600-900.jpg)

@@ -16,4 +16,4 @@ Vesth TC et. al. Nat Genet. 2018 Oct 22. doi: 10.1038/s41588-018-0246-1. PMID: 3
 * Make sure you have at least 10gb of extra space, preferably more.
 
 # Day 3: Amplicon sequence analysis
-Details, to be announced
+* Create a local working directory on your labtop and copy the files from [here]() 

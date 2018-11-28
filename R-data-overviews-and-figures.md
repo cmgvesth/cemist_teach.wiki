@@ -91,6 +91,7 @@ The `trace="none"` option removes a default, which is to add a line to each colu
 * Use `aggregate()` to make a summary table for the protein lengths like shown below. What values are calculated?
 ```
 pcount <- aggregate(allFSA$length, by = list(allFSA$orgname), FUN=summary)
+pcount <- as.matrix(pcount)
 ```
 * Use the `pcount` dataframe to create a heat map with one axis being the organisms and the other the protein length summary values from `pcount`. Adjust `rownames()`, `colnames()`, `margins` and other relevant parameters. 
 * This is not a `ggplot()` and can not be saved using `ggsave()`. Other plots can be saved as follows:

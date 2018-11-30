@@ -74,5 +74,5 @@ Figures showing rarefaction curves, community composition, and measures of alpha
 * 09:30 - 12:00 - [Exercise](https://files.dtu.dk/u/vo01_1YNNfisjTX_/Exercise1?l), Assembly and de-noising (mothur)
 * 12:00 - 13:00 - Lunch
 * 13:00 - 13:30 - Lecture, community composition and diversity measures 
-* 14:00 - 16:00 - [Exercise](), OTU tables, taxonomy, and diversity (mothur, R)
+* 14:00 - 16:00 - [Exercise](https://files.dtu.dk/u/gKTzMmgk8zqSpPMy/Exercise2?l), OTU tables, taxonomy, and diversity (mothur, R)
 * 16:00 - 17:00 - Beers/sodas and snacks

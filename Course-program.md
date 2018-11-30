@@ -76,3 +76,5 @@ Figures showing rarefaction curves, community composition, and measures of alpha
 * 13:00 - 13:30 - Lecture, community composition and diversity measures 
 * 14:00 - 16:00 - [Exercise](https://files.dtu.dk/u/gKTzMmgk8zqSpPMy/Exercise2?l), OTU tables, taxonomy, and diversity (mothur, R)
 * 16:00 - 17:00 - Beers/sodas and snacks
+
+Slides are [here](https://files.dtu.dk/u/9RqMsx2ajLrnGoyz/CeMiSt_slides?l)

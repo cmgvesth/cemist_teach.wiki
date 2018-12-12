@@ -71,10 +71,10 @@ Figures showing rarefaction curves, community composition, and measures of alpha
 
 ## Program
 * 09:00 - 09:30 - Lecture, sequencing of amplicons; central concepts, pipelines, and cleaning of data in mothur
-* 09:30 - 12:00 - [Exercise](https://files.dtu.dk/u/vo01_1YNNfisjTX_/Exercise1?l), Assembly and de-noising (mothur)
+* 09:30 - 12:00 - [Exercise](https://files.dtu.dk/u/slRvblrUb2SgVG9u/Exercise1?l), Assembly and de-noising (mothur)
 * 12:00 - 13:00 - Lunch
 * 13:00 - 13:30 - Lecture, community composition and diversity measures 
-* 14:00 - 16:00 - [Exercise](https://files.dtu.dk/u/gKTzMmgk8zqSpPMy/Exercise2?l), OTU tables, taxonomy, and diversity (mothur, R)
+* 14:00 - 16:00 - [Exercise](https://files.dtu.dk/u/k0T_C3vE_wCBRP8L/Exercise2?l), OTU tables, taxonomy, and diversity (mothur, R)
 * 16:00 - 17:00 - Beers/sodas and snacks
 
-Slides are [here](https://files.dtu.dk/u/9RqMsx2ajLrnGoyz/CeMiSt_slides?l)
+Slides are [here](https://files.dtu.dk/u/9FgBSxzYAUfmWAFL/CeMiSt_slides?l)
